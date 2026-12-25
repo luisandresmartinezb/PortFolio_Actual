@@ -1,556 +1,203 @@
-<!DOCTYPE html>
-<!--
-  CV profesional - versión española.
-  Maquetación responsive para pantalla y reglas específicas de impresión A4.
--->
+<!doctype html>
 <html lang="es">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <meta content="CV ATS de Luis Andrés Martínez Berraquero, Desarrollador Full Stack Junior .NET, Java, Angular y React" name="description"/>
-  <title>
-   Luis Andrés Martínez Berraquero | CV
-  </title>
-  <link href="styles.css?v=20260813-nav-theme" rel="stylesheet"/>
- </head>
- <body>
-  <!-- BARRA SUPERIOR: selector de idioma, vuelta al portfolio e impresión -->
-  <div class="toolbar no-print">
-   <div class="lang">
-    <a class="active" href="index.html">
-     ES
-    </a>
-    <a class="" href="index-en.html">
-     EN
-    </a>
-   </div>
-   <div class="toolbar-group">
-    <a class="btn" href="../carta/index.html">Carta de presentación</a>
-    <a class="btn" href="../index.html">← Volver al portfolio</a>
-    <button class="btn theme-cv" type="button" data-theme-toggle aria-label="Cambiar tema">☀</button>
-    <button class="btn primary" data-print="">
-     Imprimir / Guardar PDF
-    </button>
-   </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Luis Andrés Martínez Berraquero | Desarrollador de Software y Técnico de sistemas">
+  <title>Luis Andrés Martínez Berraquero | CV (ES)</title>
+  <link rel="stylesheet" href="styles.css?v=projects-4">
+  <link id="print-layout" rel="stylesheet" href="print.css?v=1" media="print">
+  <script src="../descarga.js?v=cv-date-3" defer></script>
+  <script src="script.js?v=ats-5" defer></script>
+  <link rel="icon" href="../lm.svg" type="image/svg+xml"/>
+<link rel="canonical" href="https://luisandresmartinezb.github.io/PortFolio_Actual/cv/index.html">
+<meta property="og:url" content="https://luisandresmartinezb.github.io/PortFolio_Actual/cv/index.html">
+<link rel="alternate" hreflang="es" href="https://luisandresmartinezb.github.io/PortFolio_Actual/cv/index.html">
+<link rel="alternate" hreflang="en" href="https://luisandresmartinezb.github.io/PortFolio_Actual/cv/index-en.html">
+</head>
+<body>
+  <!-- Acciones de pantalla. Se ocultan al imprimir. -->
+  <div class="toolbar">
+    <nav class="language" aria-label="Idioma">
+      <a href="index.html" lang="es" aria-current="page">ES</a>
+      <a href="index-en.html" lang="en">EN</a>
+    </nav>
+    <div class="toolbar-actions">
+      <a href="../index.html">Volver al portafolio</a>
+      <a href="../carta/index.html">Carta de presentación</a>
+      <button type="button" data-theme-toggle aria-label="Cambiar tema">◐</button>
+      <button type="button" class="download" data-print>Imprimir CV</button>
+      <button type="button" data-pdf="Luis-Martinez-CV-UDIMA-es.pdf" data-download="CV">Descargar PDF</button>
+    </div>
   </div>
-  <article class="cv-page">
-   <!-- CABECERA DEL CV: identidad profesional y datos de contacto -->
-   <header class="header">
-    <div>
-     <h1>
-      Luis Andrés Martínez Berraquero
-     </h1>
-     <p class="headline">
-      Desarrollo Web · Programador Java · Desarrollador .NET · Técnico de Sistemas · Full Stack Developer
-     </p>
-    </div>
-    <div class="contact">
-     <span class="license">
-      Madrid, España ·
-      <strong>
-       Permiso de conducir B
-      </strong>
-     </span>
-     <a href="tel:+34643903560">
-      643 903 560
-     </a>
-     <a href="mailto:luisandresmartinezb@gmail.com">
-      luisandresmartinezb@gmail.com
-     </a>
-     <a href="https://www.linkedin.com/in/luis-andres-martinez-berraquero/">
-      linkedin.com/in/luis-andres-martinez-berraquero
-     </a>
-     <a href="https://github.com/luisandresmartinezb">
-      github.com/luisandresmartinezb
-     </a>
-    </div>
-   </header>
-   <!-- DESCRIPCIÓN PROFESIONAL -->
-   <section class="profile">
-    <img alt="Luis Andrés Martínez Berraquero" class="portrait" src="assets/luis-andres.jpg"/>
-    <div>
-     <h2 class="section-title">
-      Descripción profesional
-     </h2>
-     <p>
-      <strong>
-       Desarrollador Full Stack y Técnico de Sistemas
-      </strong>
-      con experiencia profesional en el desarrollo de aplicaciones, automatización de procesos y resolución de incidencias para administraciones públicas, banca, seguros y consultoría. He trabajado con tecnologías como
-      <strong>
-       .NET, Java, Angular, React, SQL Server y PostgreSQL
-      </strong>
-      , participando en proyectos reales donde el desarrollo de software y el soporte técnico conviven para ofrecer soluciones estables, eficientes y de calidad.
-      <br/>
-      <br/>
-      Actualmente finalizo el CFGS de Desarrollo de Aplicaciones Web mientras continúo ampliando mi portfolio con proyectos propios desarrollados en .NET, Angular y React. Mi objetivo es incorporarme a un equipo donde pueda realizar las prácticas de DAW o crecer como Desarrollador Junior, aportando experiencia profesional, capacidad de aprendizaje, visión técnica de sistemas y una forma de trabajar basada en el código limpio, la mejora continua y la resolución de problemas reales.
-     </p>
-    </div>
-   </section>
-   <!-- CONTENIDO PRINCIPAL: experiencia y columna técnica -->
-   <section class="content">
-    <!-- EXPERIENCIA PROFESIONAL -->
-    <main>
-     <h2 class="section-title">
-      Experiencia profesional
-     </h2>
-     <article class="job">
-      <div class="job-head">
-       <div>
-        <h3>
-         Técnico Programador
-        </h3>
-        <p class="company">
-         Dimática Software
-        </p>
-       </div>
-       <span class="date">
-        07/2021 – Actualidad
-       </span>
-      </div>
-      <ul>
-       <li>
-        <strong>
-         Proyecto MAPAMA:
-        </strong>
-        desarrollo de scripts en C# para lectura de PDF y generación automática de Excel.
-       </li>
-       <li>
-        <strong>
-         Proyecto Madrid SER:
-        </strong>
-        desarrollo en .NET MVC y aplicación de consola para validación de matrículas sin hardware.
-       </li>
-       <li>
-        <strong>
-         Proyecto ACS:
-        </strong>
-        desarrollo de macros VBA en Excel.
-       </li>
-       <li>
-        <strong>
-         Proyecto Smart Lockers:
-        </strong>
-        instalación y mantenimiento de terminales, soporte remoto, incidencias de software, diagramas UX y prototipos con Figma.
-       </li>
-       <li>
-        Desarrollo de pantallas con Python 2.7, creación de procesos almacenados en PostgreSQL y documentación técnica.
-       </li>
-       <li>
-        <strong>
-         Software Factory:
-        </strong>
-        documentación de proyectos desarrollados en la Software Factory.
-       </li>
+  <!-- El contenido imprimible comienza con los datos de contacto. -->
+  <main class="cv">
+    <header>
+      <img class="cv-photo" src="assets/lui-andres.jpg" alt="Luis Andrés Martínez Berraquero">
+      <h1>Luis Andrés Martínez Berraquero</h1>
+      <p class="headline">Desarrollador de Software y Técnico de sistemas</p>
+      <address>
+        <p>Madrid, España | <a href="tel:+34643903560">+34 643 903 560</a> | <a href="mailto:luisandresmartinezb@gmail.com">luisandresmartinezb@gmail.com</a></p>
+        <p>Portfolio | <a style="overflow-wrap:anywhere" href="https://luisandresmartinezb.github.io/PortFolio_Actual/index.html" target="_blank" rel="noopener noreferrer">https://luisandresmartinezb.github.io/PortFolio_Actual/index.html</a></p>
+        <p><a href="https://www.linkedin.com/in/luis-andres-martinez-berraquero/" target="_blank" rel="noopener noreferrer">linkedin.com/in/luis-andres-martinez-berraquero</a> | <a href="https://github.com/luisandresmartinezb">github.com/luisandresmartinezb</a></p>
+      </address>
+    </header>
+    <!-- Resumen profesional. -->
+    <section>
+      <h2>Perfil profesional</h2>
+      <p>Profesional de la informática con experiencia desde 2016 en desarrollo de software, sistemas y soporte técnico. He participado en proyectos con tecnologías como Java, .NET y SQL. Me gusta entender las necesidades de las personas y encontrar soluciones que faciliten su trabajo diario. Me considero una persona comprometida, cercana y con facilidad para adaptarme a diferentes entornos. Disfruto trabajando en equipo, compartiendo conocimientos y aprendiendo de mis compañeros. Mi objetivo es seguir creciendo como programador, aportando también mi experiencia en sistemas y resolución de incidencias.</p>
+    </section>
+    <section>
+      <h2>Competencias técnicas</h2>
+      <ul class="compact">
+        <li><strong>Programación y servicios</strong> · Java, .NET MVC, API REST, Python y VBA.</li>
+        <li><strong>Desarrollo web</strong> · HTML, CSS, JavaScript, TypeScript y Angular (proyectos personales).</li>
+        <li><strong>Bases de datos</strong> · SQL, SQL Server, PostgreSQL, Oracle, PL/SQL y Microsoft Access.</li>
+        <li><strong>Pruebas y herramientas</strong> · JUnit, Postman, Git, GitHub y programación asistida por IA.</li>
+        <li><strong>Sistemas y soporte</strong> · Acceso remoto por SSH con MobaXterm y diagnóstico de incidencias.</li>
       </ul>
-     </article>
-     <article class="job">
-      <div class="job-head">
-       <div>
-        <h3>
-         Técnico Programador
-        </h3>
-        <p class="company">
-         Ayuntamiento de Leganés
-        </p>
-       </div>
-       <span class="date">
-        12/2020 – 06/2021
-       </span>
-      </div>
-      <ul>
-       <li>
-        Creación de módulos, formularios e interfaces para aplicación en MS Access con VBA.
-       </li>
-       <li>
-        Operaciones CRUD sobre bases de datos y mantenimiento de información.
-       </li>
-       <li>
-        Resolución de incidencias en aplicación Java.
-       </li>
-       <li>
-        Mantenimiento de equipos y soporte microinformático a trabajadores del Ayuntamiento.
-       </li>
+    </section>
+    <section>
+      <h2>Experiencia profesional</h2>
+      <article>
+        <h3>Técnico Programador</h3>
+        <p class="details">Dimatica Software | 07/2021 - Actualidad</p>
+        <ul class="screen-only">
+          <li>CityPaq de Correos (actualidad) · Desarrollo de software para taquillas inteligentes y acceso remoto por SSH con MobaXterm. Soporte a técnicos y carteros y montaje de placas controladoras.</li>
+          <li>Proyecto UDIMA · Desarrollo de interfaces web con Angular para la Universidad a Distancia de Madrid.</li>
+          <li>Madrid SER. Desarrollo de funcionalidades en .NET MVC y de una aplicación de consola para validar matrículas sin conectar el equipo físico.</li>
+          <li>MAPAMA. Adaptación de una solución existente para extraer datos de documentos PDF y exportarlos a Excel.</li>
+          <li>ACS. Programación de macros en VBA.</li>
+          <li>Smart Lockers. Instalación y mantenimiento de terminales, resolución de incidencias de software y diseño de prototipos en Figma.</li>
+          <li>Otros proyectos. Desarrollo de interfaces en Python y procedimientos almacenados en PostgreSQL. Elaboración de documentación técnica.</li>
+        </ul>
+        <p class="print-only">• CityPaq de Correos · Software para taquillas inteligentes, montaje de placas controladoras y soporte a técnicos y carteros. Acceso remoto por SSH con MobaXterm.</p>
+        <p class="print-only">• Proyecto UDIMA · Desarrollo de interfaces web con Angular para la Universidad a Distancia de Madrid.</p>
+        <p class="print-only">• Madrid SER · Desarrollo en .NET MVC y validación de matrículas por consola sin hardware externo.</p>
+        <p class="print-only">• MAPAMA · Adaptación de una solución existente para extraer datos de PDF y exportarlos a Excel.</p>
+      </article>
+      <article>
+        <h3>Técnico Programador</h3>
+        <p class="details">Ayuntamiento de Leganés | 12/2020 - 06/2021</p>
+        <ul class="screen-only">
+          <li>Programación de módulos y formularios en Microsoft Access con VBA para la gestión de registros (CRUD). Resolución de incidencias en una aplicación Java.</li>
+        </ul>
+        <p class="print-only">Formularios y módulos CRUD en Access con VBA y resolución de incidencias en Java.</p>
+      </article>
+      <article>
+        <h3>QA Tester</h3>
+        <p class="details">Alten / RSI Caja Rural | 03/2020 - 07/2020</p>
+        <ul class="screen-only">
+          <li>Pruebas funcionales y pruebas unitarias con JUnit en aplicaciones Java con JPA. Desarrollo de utilidades en Java 8 y consultas con SQL Developer y DBeaver. Uso de Linux y Remedy.</li>
+        </ul>
+        <p class="print-only">Pruebas funcionales y unitarias con JUnit en aplicaciones Java con JPA. Utilidades internas en Java 8.</p>
+      </article>
+      <article>
+        <h3>Técnico Programador</h3>
+        <p class="details">Seguros Purísima Concepción | 12/2019 - 02/2020</p>
+        <ul class="screen-only">
+          <li>Desarrollo de aplicaciones en Velneo y soporte técnico a empleados y comerciales. Diagnóstico y resolución de incidencias en sus equipos.</li>
+        </ul>
+        <p class="print-only">Desarrollo de aplicaciones en Velneo y soporte técnico a empleados y comerciales.</p>
+      </article>
+      <article>
+        <h3>Desarrollador Groovy</h3>
+        <p class="details">Grupo SIA / Sanitas | 10/2018 - 04/2019</p>
+        <ul class="screen-only">
+          <li>Integración de la API de OpenIAM mediante scripts en Groovy para la reconciliación de datos. Programación en PL/SQL y uso de Linux, DBeaver y SQL Developer.</li>
+        </ul>
+        <p class="print-only">Integración de la API de OpenIAM con Groovy para conciliar datos y programación en PL/SQL.</p>
+      </article>
+      <article>
+        <h3>Programador Web y Entornos Previos Distribuidos</h3>
+        <p class="details">Tecnilógica / BBVA | 06/2018 - 09/2018</p>
+        <ul class="screen-only">
+          <li>Desarrollo web en Visual Nácar con HTML, CSS y JavaScript. Apoyo en despliegues entre entornos Unix, transferencia de archivos con SCP y XCom y uso de Remedy.</li>
+        </ul>
+        <p class="print-only">Desarrollo web con HTML, CSS y JavaScript y apoyo en despliegues en Unix.</p>
+      </article>
+      
+      <article>
+        <h3>Programador VBA y Base de Datos (prácticas)</h3>
+        <p class="details">Tecnilógica / Orange | 04/2018 - 06/2018</p>
+        <ul class="screen-only">
+          <li>Automatización de tareas en Excel con macros VBA. Creación de tablas, consultas SQL y procedimientos almacenados en PL/SQL con SQL Developer.</li>
+        </ul>
+        <p class="print-only">Automatización de tareas en Excel con VBA y programación de procedimientos en PL/SQL.</p>
+      </article>
+      <article>
+        <h3>Técnico de Sistemas Operativos en Red</h3>
+        <p class="details">Ibermática | 11/2016 - 10/2017</p>
+        <ul class="screen-only">
+          <li>Soporte remoto y presencial, gestión de incidencias en Remedy y administración de usuarios en Active Directory sobre Windows Server 2012. Creación de imágenes de equipos con Acronis y trabajo con Exchange y virtualización.</li>
+        </ul>
+        <p class="print-only">Administración de cuentas en Active Directory sobre Windows Server y gestión de incidencias en Remedy.</p>
+      </article>
+      <article>
+        <h3>Técnico de Sistemas (prácticas)</h3>
+        <p class="details">Colegio Retamar | 04/2016 - 07/2016</p>
+        <ul class="screen-only">
+          <li>Soporte presencial, configuración de Outlook y gestión de máquinas virtuales con VMware Workstation. Uso de Windows Server y Acronis.</li>
+        </ul>
+        <p class="print-only">Soporte presencial, configuración de Outlook y gestión de máquinas virtuales con VMware.</p>
+      </article>
+    </section>
+    <!-- Proyectos con enlaces a los repositorios. -->
+    <section>
+      <h2>Proyectos personales | <a href="https://github.com/luisandresmartinezb">github.com/luisandresmartinezb</a></h2>
+      <article>
+        <h3><a href="https://github.com/luisandresmartinezb/SmartCareer-AI">SmartCareer AI</a></h3>
+        <p class="screen-only">Aplicación de análisis de CV con autenticación, historial e informes descargables. Frontend con Angular y TypeScript, API REST y persistencia en SQL Server.</p>
+        <p class="print-only">Análisis de CV e informes descargables con Angular, TypeScript, API REST y SQL Server.</p>
+      </article>
+      <article>
+        <h3><a href="https://github.com/luisandresmartinezb/ForgeFlow">ForgeFlow</a></h3>
+        <p class="screen-only">Aplicación de gestión de proyectos con operaciones CRUD y tablero Kanban interactivo. Desarrollada con Angular, TypeScript, Angular Material y Angular CDK.</p>
+        <p class="print-only">Gestión de tareas con tablero Kanban y arrastre entre columnas en Angular y TypeScript.</p>
+      </article>
+      <article>
+        <h3><a href="https://github.com/luisandresmartinezb/ticksy">Ticksy</a></h3>
+        <p>Simulación en React de la búsqueda de entradas para conciertos y festivales.</p>
+      </article>
+    </section>
+
+    <!-- Formación académica. -->
+    <section>
+      <h2>Formación académica</h2>
+      <article>
+        <h3>CFGS en Desarrollo de Aplicaciones Web (DAW)</h3>
+        <p class="screen-only">FP PRO | 09/2024 - Actualidad. Fin previsto en 03/2027.</p>
+        <p class="print-only">FP PRO | 09/2024 - Actualidad</p>
+      </article>
+      <article>
+        <h3>Máster privado en Programación Java</h3>
+        <p>Grupo Atrium | 2019 - 2020</p>
+      </article>
+      <article>
+        <h3>CFGS en Desarrollo de Aplicaciones Multiplataforma (DAM)</h3>
+        <p>Colegio Retamar | 2016 - 2018</p>
+      </article>
+      <article>
+        <h3>CFGS en Administración de Sistemas Informáticos en Red (ASIR)</h3>
+        <p>Colegio Retamar | 2014 - 2016</p>
+      </article>
+    </section>
+    <!-- Cursos y certificaciones. -->
+    <section>
+      <h2>Certificaciones y cursos</h2>
+      <ul class="compact">
+        <li><strong>SQL (Basic)</strong> · HackerRank (2026)</li>
+        <li><strong>SQL (Intermediate)</strong> · HackerRank (2026)</li>
+        <li><strong>REST API (Intermediate)</strong> · HackerRank (2026)</li>
+        <li><strong>CyberArk Certified Trustee</strong> (2019)</li>
+        <li><strong>E-learning para tutores online</strong> · Atperson (2020)</li>
       </ul>
-     </article>
-     <article class="job">
-      <div class="job-head">
-       <div>
-        <h3>
-         QA Tester
-        </h3>
-        <p class="company">
-         Alten · RSI Caja Rural
-        </p>
-       </div>
-       <span class="date">
-        03/2020 – 07/2020
-       </span>
-      </div>
-      <ul>
-       <li>
-        Pruebas unitarias con JUnit y JPA en Eclipse, además de pruebas funcionales.
-       </li>
-       <li>
-        Optimización y mejoras de código; desarrollo de pequeñas aplicaciones en Java 8.
-       </li>
-       <li>
-        Control de datos con SQL Developer y DBeaver.
-       </li>
-       <li>
-        Resolución de incidencias mediante Remedy y creación de cadenas Linux para ejecutar procesos y subida de cheques mediante SSH encriptado.
-       </li>
-      </ul>
-     </article>
-     <article class="job">
-      <div class="job-head">
-       <div>
-        <h3>
-         Técnico Programador
-        </h3>
-        <p class="company">
-         Seguros Purísima Concepción
-        </p>
-       </div>
-       <span class="date">
-        12/2019 – 02/2020
-       </span>
-      </div>
-      <ul>
-       <li>
-        Desarrollo de aplicaciones en Velneo.
-       </li>
-       <li>
-        Curso Velneo.
-       </li>
-       <li>
-        Mantenimiento de equipos informáticos y resolución de incidencias microinformáticas.
-       </li>
-      </ul>
-     </article>
-     <article class="job">
-      <div class="job-head">
-       <div>
-        <h3>
-         Desarrollador Groovy
-        </h3>
-        <p class="company">
-         Grupo SIA · Sanitas
-        </p>
-       </div>
-       <span class="date">
-        10/2018 – 04/2019
-       </span>
-      </div>
-      <ul>
-       <li>
-        Manejo de OpenIAM gráfico y por comandos.
-       </li>
-       <li>
-        Programación Groovy, reconciliaciones, scripts y gestión de datos.
-       </li>
-       <li>
-        Uso de Linux, Eclipse, DBeaver, SQL Developer y SQL Developer.
-       </li>
-       <li>
-        API de OpenIAM con Groovy y desarrollo web con PL/SQL.
-       </li>
-      </ul>
-     </article>
-     <article class="job">
-      <div class="job-head">
-       <div>
-        <h3>
-         Programador Web y Entornos Previos Distribuidos
-        </h3>
-        <p class="company">
-         Tecnilógica · BBVA
-        </p>
-       </div>
-       <span class="date">
-        06/2018 – 09/2018
-       </span>
-      </div>
-      <ul>
-       <li>
-        Desarrollo de páginas web con HTML, CSS y JavaScript usando Visual Nácar.
-       </li>
-       <li>
-        Operaciones de ficheros con vi, uso de Remedy, SCP, XCom y envíos a distintos entornos.
-       </li>
-      </ul>
-     </article>
-     <article class="job">
-      <div class="job-head">
-       <div>
-        <h3>
-         Programador VBA y Base de Datos
-        </h3>
-        <p class="company">
-         Tecnilógica · Orange
-        </p>
-       </div>
-       <span class="date">
-        04/2018 – 06/2018
-       </span>
-      </div>
-      <ul>
-       <li>
-        Curso Java con JUnit y JPA.
-       </li>
-       <li>
-        Manejo de procesos almacenados, creación de tablas y sentencias en PL/SQL y SQL Developer.
-       </li>
-       <li>
-        Creación de macros, botones y desarrollo en VBA Excel.
-       </li>
-      </ul>
-     </article>
-     <article class="job">
-      <div class="job-head">
-       <div>
-        <h3>
-         Técnico de Sistemas Operativos en Red
-        </h3>
-        <p class="company">
-         Ibermática
-        </p>
-       </div>
-       <span class="date">
-        11/2016 – 10/2017
-       </span>
-      </div>
-      <ul>
-       <li>
-        Uso de Remedy para resolución de incidencias y soporte en portátiles y CPUs.
-       </li>
-       <li>
-        Configuración de Microsoft Exchange en dispositivo Android.
-       </li>
-       <li>
-        Resolución de incidencias in situ y en remoto mediante IIS, AnyDesk y TeamViewer.
-       </li>
-       <li>
-        Creación de imágenes con Acronis y gestión de usuarios con Active Directory en Windows Server 2012.
-       </li>
-      </ul>
-     </article>
-     <article class="job">
-      <div class="job-head">
-       <div>
-        <h3>
-         Técnico de Sistemas · Prácticas
-        </h3>
-        <p class="company">
-         Colegio Retamar
-        </p>
-       </div>
-       <span class="date">
-        04/2016 – 07/2016
-       </span>
-      </div>
-      <ul>
-       <li>
-        Soporte técnico, configuración de Outlook y resolución de incidencias in situ.
-       </li>
-       <li>
-        Creación de imágenes con Acronis e instalación de servidores virtuales con VMware Workstation.
-       </li>
-       <li>
-        Gestión de máquinas virtuales con VMware Server y soporte sobre Windows 7 y Windows 10.
-       </li>
-      </ul>
-     </article>
-    </main>
-    <!-- COLUMNA LATERAL: formación, tecnologías y competencias -->
-    <aside class="right">
-     <section class="side-section">
-      <h2 class="section-title">
-       Formación
-      </h2>
-      <ul class="side-list">
-       <li>
-        <strong>
-         CFGS Desarrollo de Aplicaciones Web
-        </strong>
-        <br/>
-        FP PRO · 09/2024 – Actualidad
-        <br/>
-        <em>
-         Formación académica completada; prácticas obligatorias pendientes.
-        </em>
-       </li>
-       <li>
-        <strong>
-         Máster privado en Programación Java
-        </strong>
-        <br/>
-        Grupo Atrium · 2019 – 2020
-       </li>
-       <li>
-        <strong>
-         CFGS Desarrollo de Aplicaciones Multiplataforma
-        </strong>
-        <br/>
-        Colegio Retamar · 2016 – 2018
-       </li>
-       <li>
-        <strong>
-         CFGS Administración de Sistemas en Red
-        </strong>
-        <br/>
-        Colegio Retamar · 2014 – 2016
-       </li>
-      </ul>
-     </section>
-     <section class="side-section">
-      <h2 class="section-title">
-       Tecnologías
-      </h2>
-      <div class="skill">
-       <h3>
-        Backend
-       </h3>
-       <p>
-        C# · .NET MVC · Java · Spring Boot · Groovy · Python · REST APIs
-       </p>
-      </div>
-      <div class="skill">
-       <h3>
-        Frontend
-       </h3>
-       <p>
-        Angular · TypeScript · JavaScript · HTML5 · CSS3 · Bootstrap · React · Vue
-       </p>
-      </div>
-      <div class="skill">
-       <h3>
-        Datos / Data
-       </h3>
-       <p>
-        SQL Server · PostgreSQL · Oracle · MySQL · PL/SQL · Access · JPA
-       </p>
-      </div>
-      <div class="skill">
-       <h3>
-        Testing y herramientas
-       </h3>
-       <p>
-        JUnit · Postman · Insomnia · JMeter · Git · GitHub · Eclipse · Visual Studio
-       </p>
-      </div>
-      <div class="skill">
-       <h3>
-        Sistemas
-       </h3>
-       <p>
-        Linux · Windows Server · Active Directory · VMware · SSH · Remedy
-       </p>
-      </div>
-     </section>
-     <section class="side-section expertise-side">
-      <h2 class="section-title">
-       Áreas de especialización
-      </h2>
-      <ul class="side-list expertise-list">
-       <li>
-        <strong>
-         Desarrollo Full Stack
-        </strong>
-        <br/>
-        .NET · Java · Angular · React
-       </li>
-       <li>
-        <strong>
-         Backend y datos
-        </strong>
-        <br/>
-        APIs REST · SQL Server · PostgreSQL
-       </li>
-       <li>
-        <strong>
-         Sistemas y soporte
-        </strong>
-        <br/>
-        Windows Server · Active Directory · N1/N2/N3
-       </li>
-       <li>
-        <strong>
-         Automatización y calidad
-        </strong>
-        <br/>
-        C# · VBA · Python · Testing · Git
-       </li>
-      </ul>
-     </section>
-     <section class="side-section bring-section">
-      <h2 class="section-title">
-       Qué puedo aportar
-      </h2>
-      <ul class="side-list bring-list">
-       <li>
-        Experiencia profesional en proyectos reales
-       </li>
-       <li>
-        Perfil híbrido: desarrollo y sistemas
-       </li>
-       <li>
-        Automatización y resolución de incidencias
-       </li>
-       <li>
-        Adaptación rápida a nuevas tecnologías
-       </li>
-       <li>
-        Trabajo en equipo y aprendizaje continuo
-       </li>
-      </ul>
-     </section>
-     <section class="side-section">
-      <h2 class="section-title">
-       Certificaciones
-      </h2>
-      <ul class="side-list">
-       <li>
-        CyberArk Certified Trustee · 2019
-       </li>
-       <li>
-        Git + GitHub · Udemy · 2019
-       </li>
-       <li>
-        Programación C++ / C++ Programming · Udemy · 2019
-       </li>
-       <li>
-        E-learning para tutores online · 2020
-       </li>
-      </ul>
-     </section>
-     <section class="side-section">
-      <h2 class="section-title">
-       Idiomas
-      </h2>
-      <ul class="side-list">
-       <li>
-        <strong>
-         Castellano:
-        </strong>
-        nativo
-       </li>
-       <li>
-        <strong>
-         Inglés:
-        </strong>
-        A2
-       </li>
-      </ul>
-     </section>
-    </aside>
-   </section>
-   <!-- PIE DEL CV: palabras clave profesionales -->
-   <div class="footer-note">
-    Desarrollo Web · Java · .NET · Angular · React · Full Stack · SQL · Bases de datos · Sistemas · Soporte N1–N3 · Prácticas DAW
-   </div>
-  </article>
-  <script src="script.js?v=20260813-nav-theme">
-  </script>
- </body>
+    </section>
+    <!-- Idiomas. -->
+    <section>
+      <h2>Idiomas</h2>
+      <p>Español nativo | Inglés A2</p>
+    </section>
+  </main>
+</body>
 </html>

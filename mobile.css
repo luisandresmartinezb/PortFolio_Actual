@@ -1,3 +1,4 @@
+/* Se carga después de styles.css. El detector externo añade is-phone antes del primer renderizado. Las consultas de ancho también cubren ventanas estrechas. */
 /*
 ==============================================================================
 RESPONSIVE MÓVIL V9 — CAPA ÚNICA

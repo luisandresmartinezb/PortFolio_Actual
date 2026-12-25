@@ -1,0 +1,304 @@
+﻿/* Identidad y accesos de la portada. Las reglas se cargan después del CSS móvil. */
+body .site-header .nav {justify-content:space-between;gap:12px}
+.monogram {display:flex;flex-shrink:0;margin-right:auto}
+.monogram {align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:.045em;color:var(--signal);text-decoration:none}
+.monogram img {display:block;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid var(--signal)}
+#inicio .kicker {letter-spacing:.09em;font-weight:750;color:var(--signal);line-height:1.55}
+#inicio .intro {max-width:60ch;font-size:clamp(16px,1.3vw,19px);line-height:1.65}
+#inicio .reach {display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--signal);font-weight:700}
+#inicio .reach:hover, .copy-mail:hover {text-decoration:underline}
+#inicio .portrait {align-self:center}
+#inicio .network {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#inicio .facts strong {font-size:clamp(16px,1.5vw,21px)}
+main section[id] {scroll-margin-top:85px}
+#enfoque .profile-heading {margin-bottom:28px}
+#enfoque .focus-icon {color:var(--signal);background:var(--paper)}
+#enfoque .focus-card {border-top:3px solid var(--signal)}
+#enfoque .focus-card:nth-child(even) {border-top-color:var(--blue)}
+#enfoque .focus-card p {line-height:1.65}
+#enfoque .focus-card h3 {line-height:1.25}
+@media(min-width:1000px){
+  #inicio {padding-block:54px;min-height:640px;gap:5vw}
+  #inicio h1 {font-size:clamp(58px,5.6vw,78px);margin-bottom:20px}
+  #inicio h1 span {font-size:.77em;line-height:1.1}
+  #inicio .facts {margin-top:24px}
+  #experiencia .split > div:first-child {position:sticky;top:118px}
+}
+@media(max-width:900px){
+  .site-header .nav .monogram {font-size:16px;gap:6px}
+  #inicio .reach {grid-column:1/-1}
+  #inicio .network {display:none}
+}
+/* Las fichas de experiencia se pueden abrir con teclado incluso sin JavaScript. */
+#experiencia .timeline {display:block!important;position:relative;padding-left:22px;border-left:2px solid var(--line)}
+#experiencia .timeline article {position:relative;padding:0!important;margin-bottom:14px;transform:none}
+#experiencia .timeline article::before {content:"";position:absolute;left:-30px;top:25px;border:3px solid var(--paper);width:10px;height:10px;background:var(--signal);border-radius:50%;box-sizing:content-box}
+#experiencia summary {position:relative;cursor:pointer;list-style:none;padding:18px 48px 18px 20px;line-height:1.4}
+#experiencia summary::-webkit-details-marker {display:none}
+#experiencia summary::after {content:"+";position:absolute;right:18px;top:18px;color:var(--signal);font-size:24px}
+#experiencia details[open] summary::after {content:"−"}
+#experiencia .timeline time {color:var(--signal);margin-bottom:6px;font-size:12px}
+#experiencia details > :not(summary) {margin:0;padding:0 20px 20px}
+#experiencia summary:focus-visible {outline:2px solid var(--signal);border-radius:14px}
+#experiencia .timeline article:has(details[open]) {border-color:var(--signal)}
+/* Ampliación de proyectos, copia de correo y retorno al inicio. */
+.project-image {position:relative}
+.project-image .zoom {position:absolute;inset:0;cursor:zoom-in;background:transparent;border:0;width:100%;height:100%;z-index:2}
+.project-image .zoom::after {content:"⤢";position:absolute;right:12px;top:12px;background:#101f30;color:white;padding:6px 11px;font-size:22px;border-radius:10px}
+.project-image .zoom:focus-visible {outline:3px solid var(--signal);outline-offset:-4px}
+#preview {color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,30px);width:min(94vw,1000px);max-height:92dvh;overscroll-behavior:contain}
+#preview::backdrop {background:#020811db}
+.preview-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+#preview h2 {margin:0;font-size:clamp(21px,3vw,32px)}
+#preview img {display:block;width:100%;max-height:55vh;object-fit:contain;background:var(--paper)}
+#preview p {line-height:1.6}
+#preview a,.copy-mail {color:var(--signal);font-weight:700}
+.copy-mail {padding:8px 0;cursor:pointer;background:none;border:0;font-size:14px}
+.up,.preview-head button {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--paper);font-size:22px;cursor:pointer;text-decoration:none}
+.up {position:fixed;bottom:20px;right:18px;z-index:40;box-shadow:var(--shadow)}
+.up[hidden] {display:none}
+@media(max-width:550px){
+  #experiencia .timeline {padding-left:14px}
+  #experiencia .timeline article::before {left:-23px}
+  #experiencia .role-projects {grid-template-columns:1fr}
+  #experiencia summary {padding-left:14px}
+  .up {bottom:10px;right:8px}
+}
+@media print {
+ .up,.copy-mail,.network,.zoom {display:none!important}
+}
+.missing {display:grid;place-items:center;min-height:100vh;background:#09121e;color:#fff;font:18px system-ui;margin:0;padding:20px;box-sizing:border-box}
+.missing a,.missing p {color:#63e3cc}
+
+/* Presentación profesional */
+:root {--paper:#12181f;--soft:#171f28;--card:#1b2530;--signal:#9cbfe6;--blue:var(--signal);--line:#34404d;--shadow:none}
+:root[data-theme="light"] {--paper:#fff;--soft:#f5f7fa;--signal:#24517e;--blue:var(--signal);--line:#dce2e9;--ink:#172538;--shadow:none}
+body {font-family:"Segoe UI",system-ui,sans-serif}
+body .read-progress, #inicio .portrait::before, #inicio .button.primary::after {display:none!important}
+body .site-header {background:var(--paper);border-bottom:1px solid var(--line);box-shadow:none}
+body .nav-links a {font-weight:550}
+#inicio .availability {background:none!important;border:0!important;padding:0!important;color:var(--muted);box-shadow:none}
+#inicio .availability span {animation:none;box-shadow:none}
+#inicio h1, main section h2 {letter-spacing:-.04em!important;line-height:1.1;font-weight:650}
+#inicio h1 span, main section h2 span {background:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}
+#inicio .portrait {width:min(100%,320px);margin:auto;border:0!important;border-radius:12px!important;overflow:hidden;box-shadow:none!important;transform:none!important}
+#inicio .portrait img {border-radius:0!important}
+#inicio .facts {border-top:1px solid var(--line);padding-top:18px}
+#inicio .facts div {background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+#inicio .button, .site-header .nav .cv-link, #proyectos .project-button, .filters button {border-radius:6px!important;box-shadow:none!important}
+#inicio .button.primary, .site-header .nav .cv-link, #proyectos .project-button.primary {background:var(--ink)!important;color:var(--paper)!important}
+main .section {padding-block:clamp(44px,5vw,76px);border-top:1px solid var(--line)}
+main .section h2 {font-size:clamp(28px,3vw,42px)}
+main .section article, main .featured-project, main .education-card, main .skill-card {box-shadow:none!important;border-radius:10px!important;transform:none!important}
+#enfoque .focus-card:nth-child(n) {border:0;background:none;padding:0}
+#enfoque .focus-icon {display:none}
+@media(min-width:1000px){
+  #inicio {grid-template-columns:1.65fr 1fr;min-height:0;padding-block:64px}
+  #inicio h1 {font-size:clamp(52px,5vw,70px)}
+  #inicio h1 span {font-size:.82em}
+  #inicio .intro {font-size:18px}
+}
+@media(max-width:900px){
+  html body #inicio .portrait {width:152px!important;margin:0 auto!important}
+  html body #inicio .portrait img {aspect-ratio:1!important;object-position:center 25%!important}
+  html body #inicio h1 span {font-size:clamp(23px,7vw,37px)!important}
+}
+/* Circuitos de la portada. El dibujo se centra en el retrato. */
+#inicio {
+  --trace:#57baf5;
+  --halo:rgba(26,128,196,.23);
+  --grid:rgba(124,185,232,.085);
+  --axis:77%;
+  --height:50%;
+}
+[data-theme="light"] #inicio {
+  --trace:#23679f;
+  --halo:rgba(92,175,234,.19);
+  --grid:rgba(27,85,138,.09);
+}
+#inicio::before, #inicio::after {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 50%;
+  width:100vw;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:-1;
+}
+#inicio::before {
+  background:
+    radial-gradient(ellipse 42% 85% at var(--axis) var(--height),var(--halo),transparent),
+    linear-gradient(var(--grid) 1px,transparent 1px) center / 36px 36px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) center / 36px 36px;
+  mask-image:linear-gradient(90deg,#0002,#0003 38%,black 72%);
+}
+#inicio::after {
+  background-color:var(--trace);
+  opacity:.46;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640' viewBox='0 0 960 640'%3E%3Cg fill='none' stroke='black' stroke-width='1.3'%3E%3Cpath d='M0 164H212L278 230H480M120 144H220L286 210H480M244 135H300L365 200H480M0 395H208L265 338H480M147 417H214L273 358H480M236 470H274L352 392H480M320 640V546L402 464V320M343 640V554L420 477V320M480 272H689L778 183H960M480 250H681L768 163H858M480 229H671L745 155V0M480 390H690L773 473H960M480 369H700L780 449H886M480 350H735L784 399H960M513 320V120L600 33V0M540 320V127L594 73H680M340 0V70L440 170V320'/%3E%3Cg fill='white'%3E%3Ccircle cx='120' cy='144' r='4'/%3E%3Ccircle cx='244' cy='135' r='4'/%3E%3Ccircle cx='147' cy='417' r='4'/%3E%3Ccircle cx='236' cy='470' r='4'/%3E%3Ccircle cx='858' cy='163' r='4'/%3E%3Ccircle cx='886' cy='449' r='4'/%3E%3Ccircle cx='680' cy='73' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  width:min(73vw,960px);
+  height:min(49vw,640px);
+  left:calc(50% + min(25vw,310px));
+  top:50%;
+  transform:translate(-50%,-50%);
+  clip-path:inset(0);
+  max-height:100%;
+}
+main {overflow:clip}
+#inicio .portrait {outline:1px solid var(--grid);outline-offset:7px}
+@media(max-width:900px){
+  #inicio {--axis:50%;--height:90%}
+  #inicio::before {mask-image:linear-gradient(#0001,#0002 60%,black)}
+  #inicio::after {width:540px;height:360px;top:auto;bottom:-74px;left:50%;transform:translateX(-50%);opacity:.32}
+  #inicio {clip-path:inset(0 -50vw)}
+}
+@media print {#inicio::before,#inicio::after {display:none}}
+
+/* Forma de trabajar: texto editorial independiente del CV. */
+html #enfoque {
+  --work-columns: 1;
+  --work-accent: #65cfce;
+}
+html[data-theme="light"] #enfoque {--work-accent:#086769}
+html #enfoque .profile-heading {width:100%!important;max-width:none;margin:0 0 2rem!important;padding:0!important}
+html #enfoque .section-number {color:var(--work-accent)}
+html #enfoque .work-intro {
+  max-width:68ch;margin:1rem 0 0;color:var(--muted);
+  font-size:clamp(1rem,1.3vw,1.125rem);line-height:1.6;text-wrap:pretty;
+}
+/* Prevalece sobre las plantillas móviles compartidas de mobile.css. */
+html #enfoque .focus-grid {
+  display:grid!important;
+  grid-template-columns:repeat(var(--work-columns),minmax(0,1fr))!important;
+  gap:1.75rem clamp(1.5rem,2.4vw,2.25rem)!important;
+}
+html #enfoque .focus-card {
+  display:block!important; min-height:0!important; padding:0!important;
+  background:none!important;border:none!important;
+}
+html #enfoque .focus-card h3 {margin:0 0 .6rem!important;font-size:1.125rem!important}
+html #enfoque .focus-card p {
+  font-size:1rem!important;line-height:1.6!important;text-wrap:pretty;max-width:60ch;
+}
+@media(min-width: 680px){html #enfoque {--work-columns:2}}
+@media(min-width: 1160px){html #enfoque {--work-columns:4}}
+@media(max-width: 679px) {
+  /* Margen para el botón flotante de vuelta al inicio. */
+  html #enfoque .container {padding-inline-end:46px!important}
+}
+
+/* Variante compacta. Comparte con el destacado listas, etiquetas, acciones y visor. */
+#proyectos .projects-grid {
+  --columns: 1;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  align-items: stretch;
+}
+@media (min-width: 720px) { #proyectos .projects-grid { --columns: 2; } }
+@media (min-width: 1120px) { #proyectos .projects-grid { --columns: 3; } }
+#proyectos .project-card {
+  padding: 20px !important;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+}
+#proyectos .project-card::before { content: none; }
+#proyectos .project-card .project-image {
+  margin: 0;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  min-height: 0 !important;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--soft);
+}
+#proyectos .project-card .project-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  min-height: 0;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center;
+  transform: none;
+}
+#proyectos .project-card-body {min-height:0; padding:0; flex:1 1 auto}
+html[data-theme="dark"] #proyectos .project-card .project-type {color:#71c5ca}
+#proyectos .project-card .project-type {
+  margin: 20px 0 7px;
+  letter-spacing: .075em;
+  font-size: .75rem !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase;
+}
+#proyectos .project-card h3 {
+  font-size: clamp(1.625rem, 2vw, 1.875rem) !important;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  margin: 0 0 10px;
+}
+#proyectos .project-card .project-description {
+  margin: 0;
+  font-size: .96875rem !important;
+  line-height: 1.55 !important;
+  text-wrap: pretty;
+}
+#proyectos .project-card .project-features {
+  margin: 16px 0 18px;
+  gap: 7px;
+  font-size: .90625rem;
+  line-height: 1.45;
+}
+#proyectos .project-card .tags {margin-top:auto; padding:0}
+#proyectos .project-card .tags span {font-size:.75rem}
+#proyectos .project-card .project-actions {margin:20px 0 0; padding:0; border:none}
+#proyectos .project-card .project-button {font-size:.90625rem; min-height:44px}
+#proyectos .project-card .project-button:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+
+
+#inicio .hero-stack {color:var(--signal);font-size:1.0625rem;font-weight:700;margin:0 0 1rem}
+#contacto h2 {text-wrap:balance}
+@media (max-width: 760px) {
+  #inicio .hero-copy .intro + .intro { margin-top: .75rem !important; }
+}
+
+/* Lectura y navegación táctil */
+main h2 {overflow-wrap:break-word;hyphens:auto}
+html[data-theme="dark"] main :is(.section-number,.project-type,.method-label) {color:#71c5ca}
+#contacto .contact-actions-inline .reveal-contact-btn {
+  color:var(--ink); background:var(--soft); border:1px solid var(--line);
+  padding:8px 12px; min-height:44px; border-radius:6px; cursor:pointer;
+  font:inherit; font-weight:600; text-align:center;
+}
+#contacto .contact-actions-inline .reveal-contact-btn:hover {border-color:var(--signal)}
+#contacto .contact-actions-inline {flex-wrap:wrap}
+#contacto :focus-visible, #proyectos .filters button:focus-visible {outline:3px solid var(--signal);outline-offset:3px}
+.site-header .mobile-language-switch a:not(.active) {color:var(--ink)!important}
+@media (max-width: 900px) {
+  .site-header .mobile-language-switch a {min-width:40px!important;min-height:40px!important}
+  .site-header .mobile-language-switch {width:fit-content!important;flex:none!important}
+  #contacto .contact-card {overflow-wrap:anywhere}
+}
+@media (min-width:1066px) {
+  #experiencia h2 {font-size:clamp(36px,3vw,42px)}
+}
+
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 99999; padding: 12px; background: white; color: #14213d; border-radius: 6px; transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+#contacto .email-card {display:flex!important;flex-direction:column;align-items:stretch;gap:10px;text-align:left;container-type:inline-size}
+#contacto .email-address {text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+#contacto .copy-mail {align-self:center;padding:4px 8px;font-size:.95rem}
+#contacto .email-provider-actions {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 10px;width:100%;margin-top:4px}
+#contacto .email-provider-actions a {display:flex!important;justify-content:center;align-items:center;text-align:center;background:none!important;border:none!important;box-shadow:none!important;color:var(--ink)!important;padding:4px!important;min-height:36px;font-weight:400}
+#contacto .email-provider-actions a:hover {text-decoration:underline}
+#contacto .email-fallback-link {grid-column:1/-1;text-decoration:underline}
+@container (max-width:305px) {
+  #contacto .email-provider-actions {grid-template-columns:1fr!important}
+}

@@ -3,63 +3,52 @@
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-    <script id="mobile-device-detector">
-(function () {
-  var sw = Number(window.screen && window.screen.width) || 9999;
-  var sh = Number(window.screen && window.screen.height) || 9999;
-  var shortestSide = Math.min(sw, sh);
-  var touch = (navigator.maxTouchPoints || 0) > 0;
-  if (touch && shortestSide <= 700) {
-    document.documentElement.classList.add('is-phone');
-  }
-})();
-</script>
-<meta content="Portfolio profesional de Luis Andrés Martínez Berraquero, desarrollador Full Stack con experiencia en sistemas, soporte IT, bases de datos e IA aplicada." name="description"/>
-  <title>
-   Luis Andrés Martínez Berraquero | Desarrollo Full Stack, Sistemas e IA
-  </title>
-  <link href="styles.css?v=20260813-v11-4" rel="stylesheet"/>
+  <!-- El detector aplica las clases de dispositivo antes de cargar los estilos. -->
+  <script src="device-detector.js"></script>
+  <meta name="description" content="Programador junior y técnico de sistemas en Madrid. Trabajo en informática desde 2016. Conoce mi experiencia, mis proyectos con Java, .NET y Angular y mi formación."/>
+  <link rel="icon" href="lm.svg" type="image/svg+xml"/>
+  <link rel="alternate" hreflang="es" href="https://luisandresmartinezb.github.io/PortFolio_Actual/index.html"/>
+  <link rel="alternate" hreflang="en" href="https://luisandresmartinezb.github.io/PortFolio_Actual/index-en.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Luis Andrés Martínez Berraquero | Programador junior · Técnico de sistemas"/>
+  <meta property="og:description" content="Programador junior y técnico de sistemas en Madrid. Trabajo en informática desde 2016. Conoce mi experiencia, mis proyectos con Java, .NET y Angular y mi formación."/>
+  <meta property="og:locale" content="es_ES"/>
+  <meta property="og:image" content="https://luisandresmartinezb.github.io/PortFolio_Actual/social.png"/>
+  <meta property="og:image:alt" content="Luis Andrés Martínez Berraquero | Desarrollador de software · Técnico de sistemas"/>
+  <title>Luis Andrés Martínez Berraquero | Programador junior · Técnico de sistemas</title>
+  <link href="styles.css?v=portfolio-10" rel="stylesheet"/>
    <link href="mobile.css?v=20260813-v11-4" rel="stylesheet"/>
+  <link rel="stylesheet" href="portfolio.css?v=17"/>
+ <!-- defer permite descargar el archivo mientras se analiza el HTML y ejecutarlo al terminar. -->
+  <script src="script.js?v=portfolio-9" defer></script>
+ <link rel="canonical" href="https://luisandresmartinezb.github.io/PortFolio_Actual/index.html">
+<meta property="og:url" content="https://luisandresmartinezb.github.io/PortFolio_Actual/index.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
  <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <!-- CABECERA Y NAVEGACIÓN PRINCIPAL -->
   <header class="site-header">
    <nav class="container nav">
+    <a class="monogram" href="#inicio" aria-label="Luis Andrés Martínez Berraquero"><img src="cv/assets/lui-andres.jpg" width="38" height="38" alt=""/>LAMB</a>
+    <!-- En móvil el selector de idioma queda fuera del menú desplegable. -->
     <div class="mobile-language-switch" aria-label="Seleccionar idioma móvil">
       <a class="active" href="index.html" lang="es" aria-current="page">ES</a>
       <a href="index-en.html" lang="en">EN</a>
      </div>
-    <button aria-label="Abrir menú" class="menu-toggle" id="menuToggle">
+    <button type="button" aria-controls="navLinks" aria-label="Abrir menú" class="menu-toggle" id="menuToggle">
      ☰
     </button>
     <div class="nav-links" id="navLinks">
-     <a href="#inicio">
-      Inicio
-     </a>
-     <a href="#enfoque">
-      Enfoque
-     </a>
-     <a href="#conocimientos">
-      Conocimientos
-     </a>
-     <a href="#formacion">
-      Formación
-     </a>
-     <a href="#certificados">
-      Formación complementaria
-     </a>
-     <a href="#actualmente">
-      Actualmente
-     </a>
-     <a href="#proyectos">
-      Proyectos
-     </a>
-     <a href="#experiencia">
-      Experiencia
-     </a>
-     <a href="#contacto">
-      Contacto
-     </a>
+     <a href="#experiencia">Experiencia</a>
+     <a href="#enfoque">Perfil</a>
+     <a href="#proyectos">Proyectos</a>
+     
+     <a href="#conocimientos">Tecnologías</a>
+     <a href="#formacion">Formación</a>
+     <a href="#contacto">Contacto</a>
      <div aria-label="Seleccionar idioma" class="language-switch">
       <a aria-current="page" class="active" href="index.html" lang="es">
        ES
@@ -78,20 +67,16 @@
    </nav>
   </header>
   <!-- CONTENIDO PRINCIPAL DEL PORTFOLIO -->
-  <main>
+  <main id="contenido" tabindex="-1">
+   <!-- Presentación, enlaces principales y resumen del perfil. -->
    <section class="hero container" id="inicio">
-    <div aria-hidden="true" class="hero-glow">
-    </div>
+
     <div class="hero-copy reveal">
      <div class="availability">
       <span>
       </span>
-      Disponible para nuevas oportunidades en desarrollo
+      Abierto a oportunidades en programación y sistemas
      </div>
-     <p class="kicker">
-      Desarrollador Full Stack · .NET · Java · Angular
-     </p>
-     <p class="hero-support-line">Experiencia profesional en Sistemas, Infraestructura y Soporte IT.</p>
      <h1>
       Luis Andrés
       <br/>
@@ -99,135 +84,576 @@
        Martínez Berraquero
       </span>
      </h1>
-     <p class="intro">
-      Mi carrera profesional comenzó en el área de sistemas, donde aprendí la importancia de la estabilidad, la seguridad y la resolución de problemas. Con el tiempo descubrí que mi verdadera vocación era el desarrollo de software, por lo que fui ampliando mis conocimientos en programación y participando en proyectos con C#, .NET, Java, Python, Groovy y tecnologías web.
-        Hoy combino esa experiencia técnica con mi formación en Desarrollo de Aplicaciones Web para crear aplicaciones útiles, mantenibles y enfocadas a las necesidades reales de las personas. Busco incorporarme a un equipo donde pueda seguir creciendo como desarrollador y aportar valor desde el primer día.
-     </p>
+     
+     <p class="hero-stack">Programador junior · Técnico de sistemas</p>
+     <p class="intro">Soy Luis Andrés, un apasionado de la informática al que le gusta entender cómo funcionan las cosas y encontrar formas de hacerlas más sencillas para los demás.</p>
+     <p class="intro">Empecé en sistemas y soporte técnico en 2016. Con el tiempo descubrí cuánto disfrutaba programando y fui ampliando mi formación mientras participaba en proyectos de desarrollo de software.</p>
+     <p class="intro">Me considero una persona cercana, paciente y comprometida. Me gusta escuchar, compartir lo que sé y aprender de mis compañeros.</p>
+     <p class="intro">Quiero seguir creciendo como programador, sin dejar de lado mi interés por los sistemas y el soporte técnico.</p>
+
+
      <div class="actions">
-      <a class="button primary" href="#proyectos">
-       Ver proyectos
-      </a>
-      <a class="button secondary" href="cv/index.html">
+      <a class="button primary" href="cv/index.html">
        Ver CV completo
       </a>
+      <a class="button secondary" href="#proyectos">
+       Ver proyectos
+      </a>
+      <a class="reach" href="#contacto">Contactar ↗</a>
      </div>
      <div class="facts">
       <div>
        <strong>
-        7+ años
+        Desde 2016
        </strong>
        <span>
-        de experiencia IT
+        en informática
        </span>
       </div>
       <div>
        <strong>
-        Proyectos Full Stack
+        Madrid
        </strong>
        <span>
-        Frontend · Backend · Datos
+        Híbrido o remoto
        </span>
       </div>
       <div>
        <strong>
-        DAW · DAM · ASIR
+        DAM · ASIR
        </strong>
        <span>
-        formación técnica
+        DAW en curso
        </span>
       </div>
      </div>
     </div>
     <figure class="portrait reveal">
-     <img alt="Luis Andrés Martínez Berraquero" src="luis_2026.png"/>
-     <figcaption>
-      Luis Andrés Martínez Berraquero
-      Desarrollador Full Stack · .NET · Java · Angular
-     </figcaption>
+     <img alt="Luis Andrés Martínez Berraquero" width="1024" height="1536" srcset="img/luis-andres-preview.webp 1x, img/luis-andres.webp 2x" src="img/luis-andres-preview.webp" fetchpriority="high"/>
     </figure>
    </section>
-   <section class="section focus-section muted" id="enfoque">
-    <div class="container">
-     <header class="compact-header reveal">
-      <div>
-       <p class="section-number">
-        02 / MI ENFOQUE
-       </p>
-       <h2>
-        Desarrollo software, entiendo los sistemas y
-        <span>
-         resuelvo problemas reales.
-        </span>
-       </h2>
-      </div>
-      <p>
-       Mi experiencia combina programación, soporte y sistemas. Esto me permite comprender una solución completa: desde el usuario y la infraestructura hasta la lógica, los datos y el despliegue.
+   <section class="section muted" id="experiencia">
+    <div class="container split">
+     <div>
+      <p class="section-number">
+       EXPERIENCIA
       </p>
-     </header>
-     <div class="focus-grid">
-      <article class="focus-card reveal">
-       <span aria-hidden="true" class="focus-icon">
-        &lt;/&gt;
-       </span>
-       <h3>
-        Desarrollo Full Stack
-       </h3>
-       <p>
-        Construyo aplicaciones web con .NET, Java, Spring Boot, Angular y React, conectando interfaces, APIs, lógica de negocio y persistencia.
-       </p>
+      <h2>
+       Desarrollo de software y sistemas
+      </h2>
+     </div>
+     <div class="timeline reveal">
+      <article>
+       <details open>
+        <summary><time>07/2021 - Actualidad</time><strong>Técnico Programador · Dimatica Software</strong></summary>
+        <div class="role-projects">
+        <div><h4>CityPaq de Correos</h4><p>Doy soporte telefónico a técnicos y carteros y reparo portátiles y equipos de sobremesa. En las taquillas CityPaq monto placas base y controladoras, compruebo el funcionamiento de las puertas y desarrollo software. Para el acceso remoto por SSH utilizo MobaXterm.</p></div>
+        <div><h4>Proyecto UDIMA</h4><p>Desarrollo interfaces web con Angular para la Universidad a Distancia de Madrid.</p></div>
+        <div><h4>Madrid SER</h4><p>Para poder validar matrículas sin conectar el equipo físico, creé una aplicación de consola. También trabajé en la aplicación web con .NET MVC.</p></div>
+        <div><h4>MAPAMA</h4><p>Adapté una solución existente para extraer datos de documentos PDF y exportarlos a Excel.</p></div>
+        <div><h4>ACS</h4><p>Escribí macros en VBA para ACS.</p></div>
+        <div><h4>Smart Lockers</h4><p>Instalé y mantuve terminales, resolví incidencias de software y diseñé prototipos en Figma.</p></div>
+        <div><h4>Otros proyectos</h4><p>Desarrollé interfaces en Python y procedimientos almacenados en PostgreSQL. También redacté documentación técnica.</p></div>
+       </div>
+       </details>
       </article>
-      <article class="focus-card reveal">
-       <span aria-hidden="true" class="focus-icon">
-        IT
-       </span>
-       <h3>
-        Sistemas y soporte IT
-       </h3>
-       <p>
-        Experiencia en soporte remoto e in situ, Windows, Linux, Active Directory, virtualización, hardware y resolución de incidencias corporativas.
-       </p>
+      <article>
+       <details>
+        <summary><time>12/2020 - 06/2021</time><strong>Técnico Programador · Ayuntamiento de Leganés</strong></summary>
+        <p>Desarrollé módulos y formularios en Microsoft Access con VBA para crear, consultar, modificar y eliminar registros (CRUD). También resolví incidencias en una aplicación Java.</p>
+       </details>
       </article>
-      <article class="focus-card reveal">
-       <span aria-hidden="true" class="focus-icon">
-        DB
-       </span>
-       <h3>
-        Datos e integración
-       </h3>
-       <p>
-        Trabajo con SQL Server, PostgreSQL y Oracle, consultas, procedimientos, operaciones CRUD, ORM e integración mediante APIs REST.
-       </p>
+      <article>
+       <details>
+        <summary><time>03/2020 - 07/2020</time><strong>QA Tester · Alten / RSI Caja Rural</strong></summary>
+        <p>Realicé pruebas funcionales y unitarias con JUnit en aplicaciones Java con JPA. Desarrollé utilidades internas en Java 8 y consulté datos con SQL Developer y DBeaver. También trabajé con Linux y Remedy.</p>
+       </details>
       </article>
-      <article class="focus-card reveal">
-       <span aria-hidden="true" class="focus-icon">
-        AI
-       </span>
-       <h3>
-        IA aplicada al desarrollo
-       </h3>
-       <p>
-        Utilizo IA como apoyo para analizar requisitos, revisar código, documentar soluciones, generar pruebas y acelerar tareas sin sustituir el criterio técnico.
-       </p>
+      <article>
+       <details>
+        <summary><time>12/2019 - 02/2020</time><strong>Técnico Programador · Seguros Purísima Concepción</strong></summary>
+        <p>Tras formarme en Velneo, desarrollé aplicaciones con esta plataforma. También presté soporte informático a empleados y comerciales y resolví incidencias en sus equipos.</p>
+       </details>
+      </article>
+      <article>
+       <details>
+        <summary><time>10/2018 - 04/2019</time><strong>Desarrollador Groovy · Grupo SIA / Sanitas</strong></summary>
+        <p>Escribí scripts en Groovy para integrar la API de OpenIAM y reconciliar datos. Desarrollé funcionalidades en PL/SQL y trabajé con Linux, DBeaver y SQL Developer.</p>
+       </details>
+      </article>
+      <article>
+       <details>
+        <summary><time>06/2018 - 09/2018</time><strong>Programador web · Tecnilógica / BBVA</strong></summary>
+        <p>Desarrollé páginas en Visual Nácar con HTML, CSS y JavaScript. Participé en despliegues entre entornos Unix y transferí archivos con SCP y XCom. También trabajé con Remedy.</p>
+       </details>
+      </article>
+      <article>
+       <details>
+        <summary><time>04/2018 - 06/2018</time><strong>Prácticas DAM · Tecnilógica / Orange</strong></summary>
+        <p>Durante las prácticas de DAM programé macros en Excel con VBA. Trabajé con SQL Developer para crear tablas, escribir consultas y desarrollar procedimientos almacenados en PL/SQL.</p>
+       </details>
+      </article>
+      <article>
+       <details>
+        <summary><time>11/2016 - 10/2017</time><strong>Técnico de Sistemas · Ibermática</strong></summary>
+        <p>Presté soporte remoto y presencial y gestioné incidencias en Remedy. Administré usuarios en Active Directory sobre Windows Server 2012 y creé imágenes de equipos con Acronis. También trabajé con Exchange y virtualización.</p>
+       </details>
+      </article>
+      <article>
+       <details>
+        <summary><time>04/2016 - 07/2016</time><strong>Prácticas ASIR · Colegio Retamar</strong></summary>
+        <p>Durante las prácticas de ASIR resolví incidencias presenciales, configuré Outlook y gestioné máquinas virtuales con VMware Workstation. También trabajé con Windows Server y Acronis.</p>
+       </details>
       </article>
      </div>
     </div>
    </section>
+   <section class="section focus-section" id="enfoque">
+    <div class="container">
+     <header class="profile-heading reveal">
+      <p class="section-number">MI FORMA DE TRABAJAR</p>
+      <h2>¿Qué puedo aportar al equipo?</h2>
+      <p class="work-intro">Me gusta aprender, compartir lo que sé y encontrar soluciones que faciliten el día a día de las personas. Disfruto cuando un equipo se ayuda, intercambia ideas y consigue resolver un problema entre todos.</p>
+     </header>
+     <div class="focus-grid">
+      <article class="focus-card reveal">
+       <h3>Desarrollo de software</h3>
+       <p>Me motiva transformar una idea en algo útil. Disfruto entendiendo cómo funciona cada parte de una aplicación y descubriendo nuevas formas de mejorarla, siempre teniendo en cuenta a quienes van a utilizarla.</p>
+      </article>
+      <article class="focus-card reveal">
+       <h3>Sistemas y soporte</h3>
+       <p>Para mí, resolver un problema empieza por escuchar. Me gusta entender qué necesita cada persona, tener paciencia y explicar las soluciones de manera sencilla, independientemente de sus conocimientos técnicos.</p>
+      </article>
+      <article class="focus-card reveal">
+       <h3>Integración y datos</h3>
+       <p>Me despierta curiosidad descubrir cómo se comunican las aplicaciones entre sí. Me interesa especialmente aprovechar la información para simplificar procesos, automatizar tareas y ahorrar tiempo a las personas.</p>
+      </article>
+      <article class="focus-card reveal">
+       <h3>Pruebas y diagnóstico</h3>
+       <p>Cuando algo no funciona, intento comprender el motivo. Me gusta investigar, contrastar ideas con mis compañeros y comprobar que la solución responde al problema que se quería resolver.</p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <!-- El filtro de proyectos se genera a partir de las etiquetas de cada tarjeta. -->
+   <section class="section projects-section" id="proyectos">
+    <div class="container">
+     <!-- CABECERA DE LA SECCIÓN -->
+     <header class="projects-header reveal">
+      <div>
+       <p class="section-number">
+        PROYECTOS PERSONALES
+       </p>
+       <h2>
+        Aprender
+        <span>
+         programando
+        </span>
+       </h2>
+      </div>
+      <p class="projects-intro">Cada proyecto me ha servido para practicar algo distinto, desde validar los datos de un inventario hasta conectar una aplicación web con una API. Aquí puedes ver el resultado y consultar el código.</p>
+     </header>
+     <!-- ==========================================
+         PROYECTO DESTACADO: SMARTCAREER AI
+    =========================================== -->
+     <article class="featured-project reveal">
+      <figure class="featured-visual project-image">
+       <img alt="Captura de la aplicación SmartCareer AI" width="987" height="880" loading="lazy" decoding="async" data-full="img/smartcareer-ai.webp" src="img/smartcareer-ai-preview.webp"/>
+       <figcaption class="image-label">
+        Proyecto Full Stack · SmartCareer AI
+       </figcaption>
+      </figure>
+      <div class="featured-content">
+       <p class="project-type">
+        FULL STACK · ANGULAR Y .NET
+       </p>
+       <h3>
+        SmartCareer AI
+       </h3>
+       <p class="project-description">En este proyecto conecté la interfaz de Angular con el servicio que analiza el currículum. El usuario puede consultar las sugerencias de mejora y descargar un informe.</p>
+       <ul class="project-features">
+        <li>
+         Análisis y recomendaciones para mejorar el currículum.
+        </li>
+        <li>
+         Autenticación y gestión de usuarios.
+        </li>
+        <li>
+         Historial de análisis realizados.
+        </li>
+        <li>
+         Generación de informes descargables.
+        </li>
+        <li>
+         API REST desarrollada con ASP.NET Core.
+        </li>
+        <li>
+         Persistencia de información mediante SQL Server.
+        </li>
+       </ul>
+       <div class="tags">
+        <span>
+         Angular
+        </span>
+        <span>
+         TypeScript
+        </span>
+        <span>.NET</span>
+        <span>
+         SQL Server
+        </span>
+        <span>
+         REST API
+        </span>
+       </div>
+       <div class="project-actions">
+        <a class="project-button primary" href="https://github.com/luisandresmartinezb/SmartCareer-AI">
+         Ver repositorio
+         <span aria-hidden="true">
+          ↗
+         </span>
+        </a>
+       </div>
+      </div>
+     </article>
+     <!-- ==========================================
+         RESTO DE PROYECTOS
+    =========================================== -->
+     <!-- Las tarjetas comparten la clase project-card y la lista de tecnologías tags. -->
+     <div class="projects-grid">
+      <!-- MIS PROYECTOS -->
+      <article class="project-card reveal" id="mis-proyectos">
+       <figure class="project-image">
+        <img alt="Pantalla principal de Mis Proyectos en modo oscuro" width="1912" height="1015" loading="lazy" decoding="async" src="img/mis-proyectos.png"/>
+       </figure>
+       <div class="project-card-body">
+        <p class="project-type">WINDOWS · APLICACIÓN DE ESCRITORIO</p>
+        <h3>Mis Proyectos</h3>
+        <p class="project-description">Desarrollé una aplicación para abrir el frontend y la API de un proyecto desde una misma ficha.</p>
+        <ul class="project-features">
+         <li>Categorías propias y nueve estados por proyecto.</li>
+         <li>Detección de la rama Git y acceso a GitHub.</li>
+         <li>Apertura del editor, terminal y ejecución de scripts npm.</li>
+        </ul>
+        <div class="tags">
+         <span>Angular</span>
+         <span>Electron</span>
+         <span>TypeScript</span>
+         <span>Node.js</span>
+        </div>
+        <div class="project-actions">
+         <a class="project-button primary" href="https://github.com/luisandresmartinezb/Mis-Proyectos">Ver repositorio <span aria-hidden="true">↗</span></a>
+         <a class="project-button secondary" href="https://github.com/luisandresmartinezb/Mis-Proyectos/releases/latest">Descargar para Windows <span aria-hidden="true">↗</span></a>
+        </div>
+       </div>
+      </article>
+      <!-- FORGEFLOW -->
+      <article class="project-card reveal">
+       <figure class="project-image">
+        <img alt="Captura del gestor de proyectos ForgeFlow" width="544" height="555" loading="lazy" decoding="async" src="img/forgeflow.webp"/>
+       </figure>
+       <div class="project-card-body">
+        <p class="project-type">
+         ANGULAR · GESTIÓN DE PROYECTOS
+        </p>
+        <h3>
+         ForgeFlow
+        </h3>
+        <p class="project-description">Creé un tablero para organizar las tareas de un proyecto. El inicio de sesión es simulado.</p>
+        <ul class="project-features">
+         <li>Tablero Kanban por estados.</li>
+         <li>Cambio de columna al arrastrar tareas.</li>
+         <li>Guardado automático en el navegador.</li>
+        </ul>
+        <div class="tags">
+         <span>
+          Angular
+         </span>
+         <span>
+          Angular Material
+         </span>
+         <span>
+          Angular CDK
+         </span>
+         <span>
+          TypeScript
+         </span>
+        </div>
+        <div class="project-actions">
+         <a class="project-button primary" href="https://github.com/luisandresmartinezb/ForgeFlow">
+          Ver repositorio
+          <span aria-hidden="true">
+           ↗
+          </span>
+         </a>
+        </div>
+       </div>
+      </article>
+      <!-- TICKSY -->
+      <article class="project-card reveal">
+       <figure class="project-image">
+        <img alt="Captura de la aplicación de venta de entradas Ticksy" width="530" height="735" loading="lazy" decoding="async" src="img/ticksy.jpeg"/>
+       </figure>
+       <div class="project-card-body">
+        <p class="project-type">
+         REACT · EXPERIENCIA DE USUARIO
+        </p>
+        <h3>
+         Ticksy
+        </h3>
+        <p class="project-description">Simulé la búsqueda de entradas para conciertos de rock y metal y para festivales.</p>
+        <ul class="project-features">
+         <li>Catálogo de bandas destacadas.</li>
+         <li>Consulta de fechas y ciudades.</li>
+         <li>Precios orientativos por evento.</li>
+        </ul>
+        <div class="tags">
+         <span>
+          React
+         </span>
+         <span>
+          CSS
+         </span>
+        </div>
+        <div class="project-actions">
+         <a class="project-button primary" href="https://github.com/luisandresmartinezb/ticksy">
+          Ver repositorio
+          <span aria-hidden="true">
+           ↗
+          </span>
+         </a>
+        </div>
+       </div>
+      </article>
+      <!-- GESTIÓN DE TRENES -->
+      <article class="project-card reveal">
+       <figure class="project-image">
+        <img alt="Captura de la aplicación Gestión de trenes" width="1907" height="870" loading="lazy" decoding="async" data-full="img/gestion-trenes.webp" src="img/gestion-trenes-preview.webp"/>
+       </figure>
+       <div class="project-card-body">
+        <p class="project-type">
+         ANGULAR · GESTIÓN
+        </p>
+        <h3>
+         Gestión de trenes
+        </h3>
+        <p class="project-description">Organicé los horarios y las rutas de trenes en una aplicación con componentes reutilizables.</p>
+        <ul class="project-features">
+         <li>Filtro por nombre del tren.</li>
+         <li>Edición de salidas y destinos.</li>
+         <li>Consulta del estado de cada tren.</li>
+        </ul>
+        <div class="tags">
+         <span>
+          Angular
+         </span>
+         <span>
+          TypeScript
+         </span>
+        </div>
+        <div class="project-actions">
+         <a class="project-button primary" href="https://github.com/luisandresmartinezb/gestion-trenes">
+          Ver repositorio
+          <span aria-hidden="true">
+           ↗
+          </span>
+         </a>
+        </div>
+       </div>
+      </article>
+      <!-- PLANTAS VIRTUALES -->
+      <article class="project-card reveal">
+       <figure class="project-image">
+        <img alt="Captura de la aplicación Plantas virtuales" width="1306" height="832" loading="lazy" decoding="async" data-full="img/plantas-virtuales.webp" src="img/plantas-virtuales-preview.webp"/>
+       </figure>
+       <div class="project-card-body">
+        <p class="project-type">
+         ANGULAR · SIMULACIÓN
+        </p>
+        <h3>
+         Plantas virtuales
+        </h3>
+        <p class="project-description">Creé un simulador para cuidar una colección de plantas y observar cómo cambia su estado.</p>
+        <ul class="project-features">
+         <li>Alta y edición de plantas.</li>
+         <li>Avisos de riego en cada ficha.</li>
+         <li>Riego individual o de toda la colección.</li>
+        </ul>
+        <div class="tags">
+         <span>
+          Angular
+         </span>
+         <span>
+          TypeScript
+         </span>
+         <span>
+          CSS
+         </span>
+        </div>
+        <div class="project-actions">
+         <a class="project-button primary" href="https://github.com/luisandresmartinezb/plantas-virtuales">
+          Ver repositorio
+          <span aria-hidden="true">
+           ↗
+          </span>
+         </a>
+        </div>
+       </div>
+      </article>
+      <!-- GET PEOPLE APP -->
+      <article class="project-card reveal">
+       <figure class="project-image">
+        <img alt="Captura de la aplicación GetPeopleApp" width="1601" height="721" loading="lazy" decoding="async" data-full="img/get-people.webp" src="img/get-people-preview.webp"/>
+       </figure>
+       <div class="project-card-body">
+        <p class="project-type">
+         WEB APP · CRUD
+        </p>
+        <h3>
+         GetPeopleApp
+        </h3>
+        <p class="project-description">Desarrollé una agenda para practicar cómo gestionar los datos de las personas registradas.</p>
+        <ul class="project-features">
+         <li>Listado de nombres y apellidos.</li>
+         <li>Registro de nuevas personas.</li>
+         <li>Edición y eliminación de fichas.</li>
+        </ul>
+        <div class="tags">
+         <span>
+          Frontend
+         </span>
+         <span>
+          CRUD
+         </span>
+        </div>
+        <div class="project-actions">
+         <a class="project-button primary" href="https://github.com/luisandresmartinezb/GetPeopleApp">
+          Ver repositorio
+          <span aria-hidden="true">
+           ↗
+          </span>
+         </a>
+        </div>
+       </div>
+      </article>
+      <!-- INVENTARIO PYTHON -->
+      <article class="project-card reveal">
+       <figure class="project-image">
+        <img alt="Captura de la aplicación Inventario Python" width="327" height="237" loading="lazy" decoding="async" src="img/inventario-python.webp"/>
+       </figure>
+       <div class="project-card-body">
+        <p class="project-type">
+         PYTHON · GESTIÓN DE DATOS
+        </p>
+        <h3>
+         Inventario Python
+        </h3>
+        <p class="project-description">Programé una aplicación de consola para gestionar productos y validar sus datos antes de guardarlos.</p>
+        <ul class="project-features">
+         <li>Alta y búsqueda de productos.</li>
+         <li>Cambios de precio y cantidad.</li>
+         <li>Consulta del inventario completo.</li>
+        </ul>
+        <div class="tags">
+         <span>
+          Python
+         </span>
+         <span>
+          Datos
+         </span>
+        </div>
+        <div class="project-actions">
+         <a class="project-button primary" href="https://github.com/luisandresmartinezb/Inventario-python">
+          Ver repositorio
+          <span aria-hidden="true">
+           ↗
+          </span>
+         </a>
+        </div>
+       </div>
+      </article>
+      <!-- ANIMALES -->
+      <article class="project-card reveal">
+       <figure class="project-image">
+        <img alt="Captura de la aplicación de animales y razas" width="1026" height="887" loading="lazy" decoding="async" data-full="img/razas.webp" src="img/razas-preview.webp"/>
+       </figure>
+       <div class="project-card-body">
+        <p class="project-type">
+         .NET · ANIMALES
+        </p>
+        <h3>
+         Animales y razas
+        </h3>
+        <p class="project-description">Creé una guía sobre el cuidado y la adopción de mascotas que se adapta al móvil y al ordenador.</p>
+        <ul class="project-features">
+         <li>Catálogo de animales.</li>
+         <li>Consulta de fichas por raza.</li>
+         <li>Información sobre adopción.</li>
+        </ul>
+        <div class="tags">
+         <span>
+          HTML
+         </span>
+         <span>
+          CSS
+         </span>
+         <span>
+          .NET
+         </span>
+        </div>
+        <div class="project-actions">
+         <a class="project-button primary" href="https://github.com/luisandresmartinezb/animales">
+          Ver repositorio
+          <span aria-hidden="true">
+           ↗
+          </span>
+         </a>
+        </div>
+       </div>
+      </article>
+     </div>
+     <!-- PARTE FINAL -->
+     <!-- PIE DE PÁGINA -->
+     <footer class="projects-footer reveal">
+      <div>
+       <p>
+        ¿Quieres conocer más proyectos?
+       </p>
+       <h3>
+        Explora el resto de mis repositorios en GitHub.
+       </h3>
+      </div>
+      <a class="button secondary" href="https://github.com/luisandresmartinezb?tab=repositories">
+       Ver todos los repositorios
+       <span aria-hidden="true">
+        ↗
+       </span>
+      </a>
+     </footer>
+    </div>
+   </section>
+
+
+
+   
+
+   <!-- Tecnologías agrupadas por especialidad y métodos de trabajo. -->
    <section class="section skills-section" id="conocimientos">
     <div class="container">
      <header class="compact-header reveal">
       <div>
        <p class="section-number">
-        03 / CONOCIMIENTOS
+        CONOCIMIENTOS
        </p>
        <h2>
-        Un perfil híbrido para crear y mantener
+        Tecnologías y
         <span>
-         soluciones completas.
+         herramientas
         </span>
        </h2>
       </div>
       <p>
-       Tecnologías utilizadas en experiencia profesional, formación y proyectos personales. Las presento por áreas, sin porcentajes artificiales ni niveles inventados.
+       En el trabajo he utilizado Java, .NET y SQL. También practico con Angular en el proyecto de UDIMA y con React en proyectos personales como Ticksy.
       </p>
      </header>
      <div class="skills-grid skills-grid-six">
@@ -270,9 +696,7 @@
         Backend
        </h3>
        <div class="skill-tags">
-        <span>
-         C#
-        </span>
+        
         <span>
          .NET
         </span>
@@ -332,33 +756,12 @@
         Sistemas y soporte
        </h3>
        <div class="skill-tags">
-        <span>
-         Windows
-        </span>
-        <span>
-         Linux
-        </span>
-        <span>
-         Windows Server
-        </span>
-        <span>
-         Active Directory
-        </span>
-        <span>
-         VMware
-        </span>
-        <span>
-         VirtualBox
-        </span>
-        <span>
-         Hardware
-        </span>
-        <span>
-         Redes
-        </span>
-        <span>
-         Soporte IT
-        </span>
+        <span>Soporte telefónico, remoto y presencial</span>
+        <span>Resolución de incidencias</span>
+        <span>Montaje y reparación de equipos</span>
+        <span>Sistemas operativos Windows y Linux</span>
+        <span>VMware</span>
+        <span>SSH</span>
        </div>
       </article>
       <article class="skill-card reveal">
@@ -369,12 +772,8 @@
         Testing y herramientas
        </h3>
        <div class="skill-tags">
-        <span>
-         JUnit
-        </span>
-        <span>
-         Postman
-        </span>
+        
+        
         <span>
          Swagger
         </span>
@@ -396,38 +795,19 @@
        </div>
       </article>
       <article class="skill-card reveal">
-       <span class="skill-index">
-        06
-       </span>
-       <h3>
-        Cloud e IA aplicada
-       </h3>
+       <span class="skill-index">06</span>
+       <h3>Pruebas y validación</h3>
        <div class="skill-tags">
-        <span>
-         Claude
-        </span>
-        <span>
-         ChatGPT
-        </span>
-        <span>
-         GitHub Copilot
-        </span>
-		<span>
-         Pronts
-        </span>
-		<span>
-         Investigacion
-        </span>
-        <span>
-         Gemini
-        </span>
+        <span>JUnit</span>
+        <span>Postman</span>
+        <span>Pruebas de API</span>
        </div>
       </article>
      </div>
      <div class="method-card reveal">
       <div>
        <p class="method-label">
-        FORMA DE TRABAJO
+        DESARROLLO DE SOFTWARE
        </p>
        <h3>
         Metodologías y principios
@@ -438,7 +818,7 @@
         MVC
        </span>
        <span>
-        Codigo Limpio
+        Código limpio
        </span>
        <span>
         Scrum
@@ -456,12 +836,13 @@
      </div>
     </div>
    </section>
+   <!-- Estudios y estado de las titulaciones. -->
    <section class="section education-section muted" id="formacion">
     <div class="container">
      <header class="education-header reveal">
       <div>
        <p class="section-number">
-        02 / FORMACIÓN
+        FORMACIÓN
        </p>
        <h2>
         Formación técnica que respalda
@@ -477,8 +858,8 @@
      </header>
      <div class="education-grid">
       <article class="education-card reveal">
-       <a class="education-image" href="img/Grado_Superior_ASIR.png">
-        <img alt="Título de Técnico Superior en Administración de Sistemas Informáticos en Red" loading="lazy" src="img/Grado_Superior_ASIR.png"/>
+       <a class="education-image" href="img/Grado_Superior_ASIR.webp">
+        <img alt="Título de Técnico Superior en Administración de Sistemas Informáticos en Red" width="1683" height="1191" loading="lazy" decoding="async" data-full="img/Grado_Superior_ASIR.webp" src="img/Grado_Superior_ASIR-preview.webp"/>
         <span>
          Ampliar título ↗
         </span>
@@ -510,8 +891,8 @@
        </div>
       </article>
       <article class="education-card reveal">
-       <a class="education-image" href="img/Grado_Superior_DAM.png">
-        <img alt="Título de Técnico Superior en Desarrollo de Aplicaciones Multiplataforma" loading="lazy" src="img/Grado_Superior_DAM.png"/>
+       <a class="education-image" href="img/Grado_Superior_DAM.webp">
+        <img alt="Título de Técnico Superior en Desarrollo de Aplicaciones Multiplataforma" width="1683" height="1191" loading="lazy" decoding="async" data-full="img/Grado_Superior_DAM.webp" src="img/Grado_Superior_DAM-preview.webp"/>
         <span>
          Ampliar título ↗
         </span>
@@ -543,8 +924,8 @@
        </div>
       </article>
       <article class="education-card reveal">
-       <a class="education-image" href="img/Certificado_Experto_Java_J2EE_Grupo_Atrium.jpg">
-        <img alt="Certificado Experto en Java J2EE de Grupo Atrium" loading="lazy" src="img/Certificado_Experto_Java_J2EE_Grupo_Atrium.jpg"/>
+       <a class="education-image" href="img/Certificado_Experto_Java_J2EE_Grupo_Atrium.webp">
+        <img alt="Certificado Experto en Java J2EE de Grupo Atrium" width="691" height="987" loading="lazy" decoding="async" src="img/Certificado_Experto_Java_J2EE_Grupo_Atrium.webp"/>
         <span>
          Ampliar certificado ↗
         </span>
@@ -578,13 +959,13 @@
       <article class="education-card reveal daw-card">
        <div class="education-content">
         <p class="education-year">
-         En curso · Pendiente de prácticas
+         Prácticas en curso
         </p>
         <h3>
          Desarrollo de Aplicaciones Web
         </h3>
         <p>
-         Formación académica completada. Pendiente de realizar las prácticas obligatorias para obtener el título oficial.
+         He completado la parte académica del ciclo. La fecha prevista de fin es el 5 de marzo de 2027.
         </p>
         <div class="tags">
          <span>
@@ -594,7 +975,7 @@
           Desarrollo web
          </span>
          <span>
-          Prácticas pendientes
+          Angular
          </span>
         </div>
        </div>
@@ -602,30 +983,40 @@
      </div>
     </div>
    </section>
+   <!-- Cada botón con data-cert indica la imagen que abre el visor. -->
    <section class="section certificates-section" id="certificados">
     <div class="container">
      <header class="compact-header reveal">
       <div>
        <p class="section-number">
-        03 / CURSOS Y ACREDITACIONES
+        CURSOS Y ACREDITACIONES
        </p>
        <h2>
-        Formación complementaria
-        <span>
-         documentada.
-        </span>
+        Formación <span>complementaria</span>
        </h2>
       </div>
       <p>
-       Las titulaciones oficiales aparecen en la sección anterior. Aquí muestro cursos completados y acreditaciones privadas como apoyo a mi aprendizaje continuo.
+       Selecciona una acreditación para ver el documento completo.
       </p>
      </header>
      <div class="cert-grid">
-      <button class="cert-card" data-cert="img/CyberArk.png">
-       <img alt="Certificación CyberArk Trustee" src="img/CyberArk.png"/>
+      <button class="cert-card" data-cert="img/sql_intermediate.webp">
+       <img alt="HackerRank · SQL (Intermediate)" width="953" height="726" loading="lazy" decoding="async" data-full="img/sql_intermediate.webp" src="img/sql_intermediate-preview.webp"/>
+       <span><strong>SQL (Intermediate)</strong><small>HackerRank · 2026</small></span>
+      </button>
+      <button class="cert-card" data-cert="img/rest_api_intermediate.webp">
+       <img alt="HackerRank · REST API (Intermediate)" width="953" height="726" loading="lazy" decoding="async" data-full="img/rest_api_intermediate.webp" src="img/rest_api_intermediate-preview.webp"/>
+       <span><strong>REST API (Intermediate)</strong><small>HackerRank · 2026</small></span>
+      </button>
+      <button class="cert-card" data-cert="img/sql_basic.webp">
+       <img alt="HackerRank · SQL (Basic)" width="953" height="726" loading="lazy" decoding="async" data-full="img/sql_basic.webp" src="img/sql_basic-preview.webp"/>
+       <span><strong>SQL (Basic)</strong><small>HackerRank · 2026</small></span>
+      </button>
+      <button class="cert-card" data-cert="img/CyberArk.webp">
+       <img alt="Certificación CyberArk Certified Trustee" width="2526" height="1786" loading="lazy" decoding="async" data-full="img/CyberArk.webp" src="img/CyberArk-preview.webp"/>
        <span>
         <strong>
-         CyberArk Trustee
+         CyberArk Certified Trustee
         </strong>
         <small>
          CyberArk · 2019
@@ -633,736 +1024,60 @@
        </span>
       </button>
       <button class="cert-card" data-cert="img/Certificacion_GitHub.png">
-       <img alt="Certificado Git y GitHub" src="img/Certificacion_GitHub.png"/>
-       <span>
-        <strong>
-         Curso de Git y GitHub
-        </strong>
-        <small>
-         Udemy · Formación complementaria · 2019
-        </small>
-       </span>
+       <img alt="Curso de Git y GitHub" loading="lazy" decoding="async" data-full="img/Certificacion_GitHub.png" src="img/Certificacion_GitHub.png"/>
+       <span><strong>Curso de Git y GitHub</strong><small>Udemy · 2019</small></span>
       </button>
       <button class="cert-card" data-cert="img/Certificacion_CPP.png">
-       <img alt="Certificado de programación en C++" src="img/Certificacion_CPP.png"/>
-       <span>
-        <strong>
-         Curso de programación en C++
-        </strong>
-        <small>
-         Udemy · Formación complementaria · 2019
-        </small>
-       </span>
+       <img alt="Curso de programación en C++" loading="lazy" decoding="async" data-full="img/Certificacion_CPP.png" src="img/Certificacion_CPP.png"/>
+       <span><strong>Curso de programación en C++</strong><small>Udemy · 2019</small></span>
       </button>
-      <button class="cert-card" data-cert="img/ELearning_Tutores.png">
-       <img alt="Certificado E-Learning para tutores online" src="img/ELearning_Tutores.png"/>
+      <button class="cert-card" data-cert="img/ELearning_Tutores.webp">
+       <img alt="Certificado E-Learning para tutores online" width="2526" height="1786" loading="lazy" decoding="async" data-full="img/ELearning_Tutores.webp" src="img/ELearning_Tutores-preview.webp"/>
        <span>
         <strong>
          Curso E-Learning para tutores online
         </strong>
         <small>
-         Atperson · Formación complementaria · 2020
+         Atperson · 2020
         </small>
        </span>
       </button>
      </div>
     </div>
    </section>
-   <div aria-hidden="true" class="cert-modal" id="certModal">
+   <!-- Visor compartido por los certificados. -->
+    <dialog class="cert-modal" id="certModal" aria-label="Vista del certificado">
     <button aria-label="Cerrar" id="closeCert">
      ×
     </button>
-    <img alt="Certificado ampliado" id="certModalImage"/>
-   </div>
+    <img alt="" id="certModalImage"/>
+   </dialog>
+   <!-- Objetivo profesional y áreas de interés. -->
    <section class="section current-section muted" id="actualmente">
     <div class="container current-panel reveal">
      <div>
       <p class="section-number">
-       04 / OBJETIVO PROFESIONAL
+       OBJETIVO PROFESIONAL
       </p>
-      <h2>
-       Preparado para aportar
-       <span>
-        como desarrollador.
-       </span>
-      </h2>
-      <p>
-       Estoy orientando mi experiencia en sistemas y soporte hacia el desarrollo de software, reforzándola con proyectos completos, documentación y despliegues reales.
-      </p>
+      <h2>Seguir creciendo <span>como programador</span></h2>
+      <p>Busco un puesto de programador junior en el que pueda dedicarme al desarrollo y mantenimiento de aplicaciones. Me interesa aprender a escribir código fácil de mantener, revisar los cambios con mis compañeros y asumir tareas de mayor alcance a medida que gane autonomía.</p>
      </div>
      <ul class="current-list">
-      <li>
-       Finalización de proyectos de portfolio con Angular, .NET y Java.
-      </li>
-      <li>
-       Aplicaciones estructuradas con APIs REST, bases de datos y arquitectura por capas.
-      </li>
-      <li>
-       Repositorios de GitHub con README, capturas, instrucciones y código legible.
-      </li>
-      <li>
-       Uso responsable de IA para análisis, testing, revisión y documentación.
-      </li>
-      <li>
-       Disponibilidad para prácticas DAW y puestos junior de desarrollo.
-      </li>
+      <li><strong>Programación</strong> · Me gusta entender qué necesitan las personas que usan una aplicación. Desarrollo nuevas funciones, corrijo errores y hago pruebas para comprobar que todo funciona como esperan.</li>
+      <li><strong>Hardware</strong> · Diagnostico averías y reparo portátiles y equipos de sobremesa. En las taquillas CityPaq de Correos, instalo placas base y controladoras y compruebo la apertura y el cierre de las puertas.</li>
+      <li><strong>Soporte</strong> · En Correos atiendo por teléfono a técnicos y carteros y accedo a las taquillas por SSH para diagnosticar incidencias. En otros puestos presté asistencia presencial y remota, configuré Outlook y gestioné incidencias en Remedy.</li>
      </ul>
     </div>
    </section>
-   <section class="section projects-section" id="proyectos">
-    <div class="container">
-     <!-- CABECERA DE LA SECCIÓN -->
-     <header class="projects-header reveal">
-      <div>
-       <p class="section-number">
-        04 / PROYECTOS
-       </p>
-       <h2>
-        Proyectos que reflejan
-        <span>
-         mi evolución como desarrollador.
-        </span>
-       </h2>
-      </div>
-      <p class="projects-intro">
-       Una selección de aplicaciones desarrolladas con Angular, React,
-        .NET, Python y diferentes tecnologías. Cada proyecto representa
-        una oportunidad para aprender, resolver problemas y mejorar
-        la calidad de mi código.
-      </p>
-     </header>
-     <!-- ==========================================
-         PROYECTO DESTACADO: SMARTCAREER AI
-    =========================================== -->
-     <article class="featured-project reveal">
-      <figure class="featured-visual project-image">
-       <img alt="Captura de la aplicación SmartCareer AI" loading="eager" src="img/smartcareer-ai.png"/>
-       <figcaption class="image-label">
-        Proyecto Full Stack · SmartCareer AI
-       </figcaption>
-      </figure>
-      <div class="featured-content">
-       <div class="project-top">
-        <span class="project-number">
-         01
-        </span>
-        <span class="project-status">
-         Proyecto destacado
-        </span>
-       </div>
-       <p class="project-type">
-        FULL STACK · ANGULAR · .NET
-       </p>
-       <h3>
-        SmartCareer AI
-       </h3>
-       <p class="project-description">
-        Plataforma Full Stack creada para analizar currículums,
-          identificar puntos de mejora y generar recomendaciones
-          profesionales e informes ATS.
-       </p>
-       <ul class="project-features">
-        <li>
-         Análisis y recomendaciones para mejorar el currículum.
-        </li>
-        <li>
-         Autenticación y gestión de usuarios.
-        </li>
-        <li>
-         Historial de análisis realizados.
-        </li>
-        <li>
-         Generación de informes descargables.
-        </li>
-        <li>
-         Frontend Angular y API desarrollada con .NET.
-        </li>
-        <li>
-         Persistencia de información mediante SQL Server.
-        </li>
-       </ul>
-       <div class="tags">
-        <span>
-         Angular
-        </span>
-        <span>
-         TypeScript
-        </span>
-        <span>
-         .NET 8
-        </span>
-        <span>
-         SQL Server
-        </span>
-        <span>
-         REST API
-        </span>
-       </div>
-       <div class="project-actions">
-        <a class="project-button primary" href="https://github.com/luisandresmartinezb/SmartCareer-AI">
-         Ver repositorio
-         <span aria-hidden="true">
-          ↗
-         </span>
-        </a>
-        <!-- Activa este enlace cuando tengas la aplicación desplegada -->
-        <!--
-          <a
-            class="project-button secondary"
-            href="#proyectos"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ver aplicación
-            <span aria-hidden="true">↗</span>
-          </a>
-          -->
-       </div>
-      </div>
-     </article>
-     <!-- ==========================================
-         RESTO DE PROYECTOS
-    =========================================== -->
-     <div class="projects-grid">
-      <!-- FORGEFLOW -->
-      <article class="project-card reveal">
-       <figure class="project-image">
-        <img alt="Captura del gestor de proyectos ForgeFlow" loading="lazy" src="img/forgeflow.jpeg"/>
-       </figure>
-       <div class="project-card-body">
-        <div class="project-card-header">
-         <div class="project-icon">
-          FF
-         </div>
-         <span class="project-number">
-          02
-         </span>
-        </div>
-        <p class="project-type">
-         ANGULAR · GESTIÓN DE PROYECTOS
-        </p>
-        <h3>
-         ForgeFlow
-        </h3>
-        <p>
-         Plataforma de gestión de proyectos con autenticación simulada,
-            dashboard, operaciones CRUD y tablero Kanban interactivo con
-            funcionalidad de arrastrar y soltar.
-        </p>
-        <div class="project-highlights">
-         <span>
-          Dashboard
-         </span>
-         <span>
-          Kanban
-         </span>
-         <span>
-          CRUD
-         </span>
-        </div>
-        <div class="tags">
-         <span>
-          Angular
-         </span>
-         <span>
-          Angular Material
-         </span>
-         <span>
-          Angular CDK
-         </span>
-         <span>
-          TypeScript
-         </span>
-        </div>
-        <div class="project-card-actions">
-         <a class="project-link" href="https://github.com/luisandresmartinezb/ForgeFlow">
-          Ver repositorio
-          <span aria-hidden="true">
-           ↗
-          </span>
-         </a>
-        </div>
-       </div>
-      </article>
-      <!-- TICKSY -->
-      <article class="project-card reveal">
-       <figure class="project-image">
-        <img alt="Captura de la aplicación de venta de entradas Ticksy" loading="lazy" src="img/ticksy.jpeg"/>
-       </figure>
-       <div class="project-card-body">
-        <div class="project-card-header">
-         <div class="project-icon">
-          TK
-         </div>
-         <span class="project-number">
-          03
-         </span>
-        </div>
-        <p class="project-type">
-         REACT · EXPERIENCIA DE USUARIO
-        </p>
-        <h3>
-         Ticksy
-        </h3>
-        <p>
-         Aplicación web que recrea una plataforma de venta de entradas
-            para conciertos de metal, rock y festivales, con una interfaz
-            centrada en la navegación y la experiencia del usuario.
-        </p>
-        <div class="project-highlights">
-         <span>
-          Eventos
-         </span>
-         <span>
-          Entradas
-         </span>
-         <span>
-          Diseño responsive
-         </span>
-        </div>
-        <div class="tags">
-         <span>
-          React
-         </span>
-         <span>
-          JavaScript
-         </span>
-         <span>
-          CSS
-         </span>
-        </div>
-        <div class="project-card-actions">
-         <a class="project-link" href="https://github.com/luisandresmartinezb/ticksy">
-          Ver repositorio
-          <span aria-hidden="true">
-           ↗
-          </span>
-         </a>
-        </div>
-       </div>
-      </article>
-      <!-- GESTIÓN DE TRENES -->
-      <article class="project-card reveal">
-       <figure class="project-image">
-        <img alt="Captura de la aplicación Gestión de trenes" loading="lazy" src="img/gestion-trenes.jpg"/>
-       </figure>
-       <div class="project-card-body">
-        <div class="project-card-header">
-         <div class="project-icon">
-          GT
-         </div>
-         <span class="project-number">
-          04
-         </span>
-        </div>
-        <p class="project-type">
-         ANGULAR · GESTIÓN
-        </p>
-        <h3>
-         Gestión de trenes
-        </h3>
-        <p>
-         Aplicación desarrollada con Angular para administrar trenes,
-            rutas y horarios mediante una estructura modular basada en
-            componentes reutilizables.
-        </p>
-        <div class="project-highlights">
-         <span>
-          Horarios
-         </span>
-         <span>
-          Componentes
-         </span>
-         <span>
-          Gestión
-         </span>
-        </div>
-        <div class="tags">
-         <span>
-          Angular
-         </span>
-         <span>
-          TypeScript
-         </span>
-        </div>
-        <div class="project-card-actions">
-         <a class="project-link" href="https://github.com/luisandresmartinezb/gestion-trenes">
-          Ver repositorio
-          <span aria-hidden="true">
-           ↗
-          </span>
-         </a>
-        </div>
-       </div>
-      </article>
-      <!-- PLANTAS VIRTUALES -->
-      <article class="project-card reveal">
-       <figure class="project-image">
-        <img alt="Captura de la aplicación Plantas virtuales" loading="lazy" src="img/plantas-virtuales.jpg"/>
-       </figure>
-       <div class="project-card-body">
-        <div class="project-card-header">
-         <div class="project-icon">
-          PV
-         </div>
-         <span class="project-number">
-          05
-         </span>
-        </div>
-        <p class="project-type">
-         ANGULAR · SIMULACIÓN
-        </p>
-        <h3>
-         Plantas virtuales
-        </h3>
-        <p>
-         Aplicación interactiva centrada en el cuidado y evolución
-            de plantas virtuales, creada para trabajar estados,
-            componentes y lógica de interacción.
-        </p>
-        <div class="project-highlights">
-         <span>
-          Simulación
-         </span>
-         <span>
-          Interacción
-         </span>
-         <span>
-          Estado
-         </span>
-        </div>
-        <div class="tags">
-         <span>
-          Angular
-         </span>
-         <span>
-          TypeScript
-         </span>
-         <span>
-          CSS
-         </span>
-        </div>
-        <div class="project-card-actions">
-         <a class="project-link" href="https://github.com/luisandresmartinezb/plantas-virtuales">
-          Ver repositorio
-          <span aria-hidden="true">
-           ↗
-          </span>
-         </a>
-        </div>
-       </div>
-      </article>
-      <!-- GET PEOPLE APP -->
-      <article class="project-card reveal">
-       <figure class="project-image">
-        <img alt="Captura de la aplicación GetPeopleApp" loading="lazy" src="img/get-people.jpg"/>
-       </figure>
-       <div class="project-card-body">
-        <div class="project-card-header">
-         <div class="project-icon">
-          GP
-         </div>
-         <span class="project-number">
-          06
-         </span>
-        </div>
-        <p class="project-type">
-         WEB APP · CRUD
-        </p>
-        <h3>
-         GetPeopleApp
-        </h3>
-        <p>
-         Aplicación orientada a la gestión de personas, creada para
-            practicar operaciones CRUD, organización de componentes
-            y mantenimiento de información.
-        </p>
-        <div class="project-highlights">
-         <span>
-          Personas
-         </span>
-         <span>
-          CRUD
-         </span>
-         <span>
-          Gestión de datos
-         </span>
-        </div>
-        <div class="tags">
-         <span>
-          Frontend
-         </span>
-         <span>
-          JavaScript
-         </span>
-         <span>
-          CRUD
-         </span>
-        </div>
-        <div class="project-card-actions">
-         <a class="project-link" href="https://github.com/luisandresmartinezb/GetPeopleApp">
-          Ver repositorio
-          <span aria-hidden="true">
-           ↗
-          </span>
-         </a>
-        </div>
-       </div>
-      </article>
-      <!-- INVENTARIO PYTHON -->
-      <article class="project-card reveal">
-       <figure class="project-image">
-        <img alt="Captura de la aplicación Inventario Python" loading="lazy" src="img/inventario python.jpg"/>
-       </figure>
-       <div class="project-card-body">
-        <div class="project-card-header">
-         <div class="project-icon">
-          PY
-         </div>
-         <span class="project-number">
-          07
-         </span>
-        </div>
-        <p class="project-type">
-         PYTHON · GESTIÓN DE DATOS
-        </p>
-        <h3>
-         Inventario Python
-        </h3>
-        <p>
-         Aplicación de inventario desarrollada para trabajar lógica
-            de negocio, persistencia, validación de datos y operaciones
-            de gestión.
-        </p>
-        <div class="project-highlights">
-         <span>
-          Inventario
-         </span>
-         <span>
-          Persistencia
-         </span>
-         <span>
-          Lógica de negocio
-         </span>
-        </div>
-        <div class="tags">
-         <span>
-          Python
-         </span>
-         <span>
-          Datos
-         </span>
-        </div>
-        <div class="project-card-actions">
-         <a class="project-link" href="https://github.com/luisandresmartinezb/Inventario-python">
-          Ver repositorio
-          <span aria-hidden="true">
-           ↗
-          </span>
-         </a>
-        </div>
-       </div>
-      </article>
-      <!-- ANIMALES -->
-      <article class="project-card reveal">
-       <figure class="project-image">
-        <img alt="Captura de la aplicación de animales y razas" loading="lazy" src="img/razas.jpeg"/>
-       </figure>
-       <div class="project-card-body">
-        <div class="project-card-header">
-         <div class="project-icon">
-          AN
-         </div>
-         <span class="project-number">
-          08
-         </span>
-        </div>
-        <p class="project-type">
-         WEB APP · ANIMALES
-        </p>
-        <h3>
-         Animales y razas
-        </h3>
-        <p>
-         Aplicación web dedicada a consultar y presentar información sobre animales
-            y sus razas mediante una interfaz visual, organizada y adaptable.
-        </p>
-        <div class="project-highlights">
-         <span>
-          Catálogo
-         </span>
-         <span>
-          Razas
-         </span>
-         <span>
-          Diseño responsive
-         </span>
-        </div>
-        <div class="tags">
-         <span>
-          HTML
-         </span>
-         <span>
-          CSS
-         </span>
-         <span>
-          JavaScript
-         </span>
-        </div>
-        <div class="project-card-actions">
-         <a class="project-link" href="https://github.com/luisandresmartinezb/animales">
-          Ver repositorio
-          <span aria-hidden="true">
-           ↗
-          </span>
-         </a>
-        </div>
-       </div>
-      </article>
-     </div>
-     <!-- PARTE FINAL -->
-     <!-- PIE DE PÁGINA -->
-     <footer class="projects-footer reveal">
-      <div>
-       <p>
-        ¿Quieres conocer más proyectos?
-       </p>
-       <h3>
-        Explora el resto de mis repositorios en GitHub.
-       </h3>
-      </div>
-      <a class="button secondary" href="https://github.com/luisandresmartinezb?tab=repositories">
-       Ver todos los repositorios
-       <span aria-hidden="true">
-        ↗
-       </span>
-      </a>
-     </footer>
-    </div>
-   </section>
-   <section class="section muted" id="experiencia">
-    <div class="container split">
-     <div>
-      <p class="section-number">
-       05 / EXPERIENCIA
-      </p>
-      <h2>
-       Más que proyectos académicos.
-      </h2>
-     </div>
-     <div class="timeline reveal">
-      <article>
-       <time>
-        07/2021 - Actualidad
-       </time>
-       <h3>
-        Técnico Programador · Dimática Software
-       </h3>
-       <p>
-        Proyectos MAPAMA, Madrid SER, ACS y Smart Lockers. Desarrollo con C#, .NET MVC, Python, PostgreSQL y VBA; automatización, pruebas, soporte de software y documentación técnica.
-       </p>
-      </article>
-      <article>
-       <time>
-        12/2020 - 06/2021
-       </time>
-       <h3>
-        Técnico Programador · Ayuntamiento de Leganés
-       </h3>
-       <p>
-        Aplicación MS Access con VBA, operaciones CRUD, Java y resolución de incidencias de aplicación.
-       </p>
-      </article>
-      <article>
-       <time>
-        03/2020 - 07/2020
-       </time>
-       <h3>
-        QA Tester · Alten / RSI Caja Rural
-       </h3>
-       <p>
-        Pruebas unitarias y funcionales con JUnit y JPA, Java 8, SQL Developer, DBeaver, Linux, Remedy y pequeñas aplicaciones internas.
-       </p>
-      </article>
-      <article>
-       <time>
-        12/2019 - 02/2020
-       </time>
-       <h3>
-        Técnico Programador · Seguros Purísima Concepción
-       </h3>
-       <p>
-        Desarrollo de aplicaciones Velneo, formación específica y soporte informático a trabajadores y comerciales.
-       </p>
-      </article>
-      <article>
-       <time>
-        10/2018 - 04/2019
-       </time>
-       <h3>
-        Desarrollador Groovy · Grupo SIA / Sanitas
-       </h3>
-       <p>
-        OpenIAM, Groovy, scripts, reconciliaciones, Linux, API, DBeaver, SQL Developer y PL/SQL.
-       </p>
-      </article>
-      <article>
-       <time>
-        06/2018 - 09/2018
-       </time>
-       <h3>
-        Programador web · Tecnilógica / BBVA
-       </h3>
-       <p>
-        HTML, CSS, JavaScript, Visual Nácar, Unix, Remedy, SCP, XCom y despliegues entre entornos.
-       </p>
-      </article>
-      <article>
-       <time>
-        04/2018 - 06/2018
-       </time>
-       <h3>
-        Prácticas DAM · Tecnilógica / Orange
-       </h3>
-       <p>
-        VBA, Excel, PL/SQL, SQL Developer, procedimientos almacenados, tablas y consultas.
-       </p>
-      </article>
-      <article>
-       <time>
-        11/2016 - 10/2017
-       </time>
-       <h3>
-        Técnico de Sistemas · Ibermática
-       </h3>
-       <p>
-        Soporte remoto e in situ, Active Directory, Exchange, virtualización, Windows Server, Acronis y gestión de incidencias.
-       </p>
-      </article>
-      <article>
-       <time>
-        04/2016 - 07/2016
-       </time>
-       <h3>
-        Prácticas ASIR · Colegio Retamar
-       </h3>
-       <p>
-        Soporte técnico, Outlook, Acronis, VMware Workstation, Windows Server y resolución de incidencias.
-       </p>
-      </article>
-     </div>
-    </div>
-   </section>
+   <!-- Canales de contacto y acciones para llamar o enviar un correo. -->
    <section class="contact container" id="contacto">
     <p class="section-number">
-     06 / CONTACTO
+     CONTACTO
     </p>
     <h2>
      Busco un equipo donde aprender, aportar y quedarme.
     </h2>
-    <p>
-     Disponible para prácticas remuneradas de DAW y posiciones junior .NET, Angular o Full Stack en Madrid, formato híbrido o remoto.
-    </p>
+    <p>Mi prioridad es trabajar como programador junior. También estoy abierto a puestos de sistemas y soporte técnico. Puedo trabajar en modalidad híbrida en Madrid o en remoto. Si crees que mi perfil encaja, me gustaría conocer tu proyecto.</p>
     <div class="contact-grid">
      <div class="contact-card email-card">
       <strong>
@@ -1399,12 +1114,12 @@
        </a>
       </div>
      </div>
-     <a class="contact-card" href="https://www.linkedin.com/in/luis-andrés-martinez-berraquero/" referrerpolicy="no-referrer">
+     <a class="contact-card" href="https://www.linkedin.com/in/luis-andres-martinez-berraquero/" target="_blank" rel="noopener noreferrer">
       <strong>
        LinkedIn
       </strong>
       <span>
-       Abrir perfil profesional ↗
+       Ver perfil ↗ · Puede pedir inicio de sesión
       </span>
      </a>
      <a class="contact-card" href="https://github.com/luisandresmartinezb">
@@ -1426,12 +1141,17 @@
     </div>
    </section>
   </main>
+  <!-- Las capturas se consultan sin abandonar el listado. -->
+  <dialog id="preview" aria-labelledby="preview-title">
+   <div class="preview-head"><h2 id="preview-title"></h2><form method="dialog"><button aria-label="Cerrar">×</button></form></div>
+   <img alt=""/>
+   <p></p><a></a>
+  </dialog>
+  <a class="up" href="#inicio" aria-label="Volver al inicio" hidden>↑</a>
   <footer>
    <div class="container">
     Luis Andrés Martínez Berraquero · Madrid · 2026
    </div>
   </footer>
-  <script src="script.js?v=20260810-responsive-final-4">
-  </script>
  </body>
 </html>
