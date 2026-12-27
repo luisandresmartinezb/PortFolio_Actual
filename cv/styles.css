@@ -114,3 +114,36 @@ html:lang(es) .cv h2 {border:0;padding:0}
   .cv h2 {overflow-wrap:anywhere}
   .toolbar a, .toolbar button {min-height:44px}
 }
+
+html:lang(es) .cv { --accent:#006c72; --line:#cbd9df; color:#26394b; color-scheme:light }
+html:lang(es) .cv :is(h1,h3) { color:#142f4b }
+html:lang(es) .cv h2 { display:flex; align-items:center; gap:.8em }
+html:lang(es) .cv h2::after { content:""; flex:1; border-top:1px solid currentColor }
+.entry { display:flex; align-items:baseline; gap:.25em 1em; justify-content:space-between; flex-wrap:wrap }
+.entry h3 span { color:var(--accent); font-weight:400 }
+.date { font-size:.92em; color:#486075 }
+.project { display:grid; grid-template-columns:9em 1fr; gap:.2em }
+@media screen {
+  html:lang(es) .cv h1 { font-size:clamp(1.45rem,4vw,2rem) }
+  .entry + .entry, .project + .project { margin-top:.8em }
+  html:lang(es) article + article { border-top:1px solid var(--line); padding-top:.8em }
+  html:lang(es) .cv li + li { margin-top:.5em }
+}
+@media screen and (max-width:640px) {
+  .entry,.project { display:grid; grid-template-columns:1fr }
+  html:lang(es) .cv { padding:1rem; overflow-wrap:anywhere }
+}
+
+html:lang(es) .cv h1 {font-size:clamp(1.3rem,3.5vw,1.75rem)}
+html:lang(es) .cv .cv-photo {width:clamp(60px,12%,88px)}
+@media screen {html:lang(es) .cv {padding-top:clamp(1.6rem,5vw,3.25rem)}}
+@media screen {
+  html:lang(es) .cv {line-height:1.35; padding-block:clamp(1.25rem,3vw,2rem)}
+  html:lang(es) .cv section {margin-top:1em}
+  html:lang(es) .cv header + section {margin-top:.55em}
+  html:lang(es) .cv .cv-photo {margin-bottom:0}
+  html:lang(es) .cv h2 {margin-bottom:.32em}
+  html:lang(es) .cv article + article {margin-top:.48em;padding-top:.48em}
+  html:lang(es) .cv li + li {margin-top:.27em}
+  html:lang(es) .cv .entry + .entry,html:lang(es) .cv .project + .project {margin-top:.52em}
+}

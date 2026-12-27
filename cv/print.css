@@ -25,3 +25,12 @@
 
 .cv article h3 + p:not(.screen-only)::before {content:" | ";font-weight:400}
 .cv article h3 + .screen-only + .print-only::before {content:" | ";font-weight:400}
+html:lang(es) .cv article + article {border-top:.5pt solid var(--line);padding-top:2pt}
+html:lang(es) .cv .entry + .entry, .project + .project {margin-top:3pt}
+html:lang(es) .cv section {margin-top:7pt}
+html:lang(es) .cv header address br {display:inline}
+html:lang(es) .cv header address a {margin-left:3pt}
+
+html:lang(es) .cv h1 {font-size:16.5pt}
+html:lang(es) .cv .cv-photo {width:39pt}
+html:lang(es) .cv {padding-top:5pt}
