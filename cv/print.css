@@ -1,7 +1,7 @@
 
-  body {width:186mm; background:white; color:#111; font:10pt/1.16 Arial,sans-serif; }
+  body {width:100%; background:white; color:#111; font:10pt/1.16 Arial,sans-serif; }
   .toolbar, .screen-only { display:none; }
-  .cv { width:186mm;max-width:100%; margin:0; padding:0; border:0; }
+  .cv { width:100%;max-width:100%; margin:0; padding:0; border:0; }
   h1 { font-size:18pt; }
   .headline { margin:2pt 0; font-size:11pt; }
   address { font-size:9.5pt; }
@@ -25,12 +25,13 @@
 
 .cv article h3 + p:not(.screen-only)::before {content:" | ";font-weight:400}
 .cv article h3 + .screen-only + .print-only::before {content:" | ";font-weight:400}
-html:lang(es) .cv article + article {border-top:.5pt solid var(--line);padding-top:2pt}
-html:lang(es) .cv .entry + .entry, .project + .project {margin-top:3pt}
-html:lang(es) .cv section {margin-top:7pt}
-html:lang(es) .cv header address br {display:inline}
-html:lang(es) .cv header address a {margin-left:3pt}
+html[lang] .cv article + article {border-top:.5pt solid var(--line);padding-top:2pt}
+html[lang] .cv .entry + .entry, .project + .project {margin-top:3pt}
+html[lang] .cv section {margin-top:7pt}
+html[lang] .cv header address br {display:inline}
+html[lang] .cv header address a {margin-left:3pt}
 
-html:lang(es) .cv h1 {font-size:16.5pt}
-html:lang(es) .cv .cv-photo {width:39pt}
-html:lang(es) .cv {padding-top:5pt}
+html[lang] .cv h1 {font-size:16.5pt}
+html[lang] .cv .cv-photo {width:39pt}
+html[lang] .cv {padding-top:5pt}
+

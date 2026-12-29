@@ -310,8 +310,8 @@ body {
   .letter-body p {
     max-width:none;
     color:#17252d;
-    font-size:9.7pt;
-    line-height:1.42;
+    font-size:11pt;
+    line-height:1.55;
     margin:0 0 8pt
   }
   .focus {
@@ -341,3 +341,4 @@ body {
 .sig-mark img {border-radius:50%;object-fit:cover;object-position:center 25%;border:2px solid var(--accent)}
 @media screen and (max-width:540px){.sig-mark{flex-direction:column;gap:3px;font-size:12px}}
 @media print{.sig-mark{color:#174d6e;font-size:10pt}.sig-mark img{width:26pt;height:26pt}}
+
